@@ -1,0 +1,35 @@
+# --- 1. BẢO MẬT (Tuyệt đối không đẩy lên GitHub) ---
+.env
+.env.local
+*.key
+secrets.json
+
+
+
+# --- 3. FILE HỆ THỐNG & TRÌNH SOẠN THẢO ---
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# VS Code / AI Agents (Cursor, Windsurf...)
+.vscode/
+.cursor/
+.windsurf/
+*.log
+
+# --- 4. THƯ MỤC TẠM / DEPENDENCIES (Nếu có dùng thêm tool hỗ trợ) ---
+node_modules/
+__pycache__/
+*.pyc
+```[cite: 1]
+
+> **Lưu ý:** Nếu bạn **muốn** tải cả các file PDF/slide gốc lên GitHub để lưu trữ, hãy xóa phần mục số 2 đi (hoặc thêm dấu `#` vào đầu các dòng đó).
+
+---
+
+### 3. Kiểm tra và đẩy lên GitHub
+

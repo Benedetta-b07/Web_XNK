@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi XNK &amp; Thanh Toán Quốc Tế (XNK-TTQT)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuToggleBtn" class="icon-btn mobile-only" aria-label="Mở menu">☰</button>
+        <div class="brand">
+          <span class="brand-icon">🌐</span>
+          <div>
+            <h1>Ôn Thi XNK &amp; TTQT</h1>
+            <p class="brand-sub">9 Chương · 270 Trắc nghiệm · 90 Tự luận · Đề thi chuẩn PTIT</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="openAiModalBtn" class="btn btn-outline btn-sm" title="Cấu hình Gemini hoặc OpenAI API Key">
+          🤖 Cài đặt AI <span id="aiStatusDot" class="status-dot"></span>
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" title="Chuyển đổi Chế độ Sáng / Tối" aria-label="Chuyển đổi Sáng Tối">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Sidebar Navigation -->
+      <aside id="sidebar" class="sidebar">
+        <nav class="nav-list">
+          <button class="nav-item active" data-tab="summary">
+            <span class="nav-icon">📚</span>
+            <span class="nav-label">Tổng hợp kiến thức</span>
+          </button>
+          <button class="nav-item" data-tab="quiz">
+            <span class="nav-icon">✅</span>
+            <span class="nav-label">Trắc nghiệm theo chương</span>
+          </button>
+          <button class="nav-item" data-tab="essay">
+            <span class="nav-icon">✍️</span>
+            <span class="nav-label">Ôn tập Tự luận</span>
+          </button>
+          <button class="nav-item" data-tab="wrong">
+            <span class="nav-icon">📌</span>
+            <span class="nav-label">Sổ tay câu sai</span>
+            <span id="wrongBadge" class="badge badge-danger">0</span>
+          </button>
+          <button class="nav-item" data-tab="exam">
+            <span class="nav-icon">📝</span>
+            <span class="nav-label">Tạo Đề Thi Thử</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="stat-box">
+            <div class="stat-row"><span>Tổng số chương:</span><strong id="statChapters">9</strong></div>
+            <div class="stat-row"><span>Ngân hàng MCQ:</span><strong id="statMcqs">270</strong></div>
+            <div class="stat-row"><span>Ngân hàng Tự luận:</span><strong id="statEssays">90</strong></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <!-- TAB 1: SUMMARY -->
+        <section id="tab-summary" class="tab-panel active">
+          <div class="panel-header">
+            <div>
+              <h2>📚 Tổng hợp kiến thức theo chương</h2>
+              <p class="muted">Hệ thống hóa lý thuyết cốt lõi, công thức và những điểm dễ nhầm lẫn khi thi.</p>
+            </div>
+            <div class="chapter-picker-wrap">
+              <label for="summaryChapterSelect">Chọn chương:</label>
+              <select id="summaryChapterSelect" class="select-input"></select>
+            </div>
+          </div>
+          <div id="summaryContent" class="summary-container"></div>
+        </section>
+
+        <!-- TAB 2: QUIZ -->
+        <section id="tab-quiz" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>✅ Bài tập Trắc nghiệm theo chương</h2>
+              <p class="muted">Mỗi chương gồm 30 câu hỏi kèm giải thích. Câu làm sai sẽ tự động lưu vào Sổ tay câu sai.</p>
+            </div>
+            <div class="controls-row">
+              <select id="quizChapterSelect" class="select-input"></select>
+              <label class="toggle-inline" title="Hiển thị đáp án ngay sau khi chọn từng câu">
+                <input type="checkbox" id="quizInstantMode" checked />
+                <span>Chấm ngay khi chọn</span>
+              </label>
+              <button id="quizResetBtn" class="btn btn-outline btn-sm">🔄 Làm lại</button>
+            </div>
+          </div>
+
+          <div id="quizScoreBar" class="score-bar hidden"></div>
+          <div id="quizList" class="question-list"></div>
+          <div id="quizActions" class="bottom-actions">
+            <button id="quizSubmitBtn" class="btn btn-primary">📊 Nộp bài &amp; Xem điểm</button>
+          </div>
+        </section>
+
+        <!-- TAB 3: ESSAY -->
+        <section id="tab-essay" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>✍️ Ôn tập Tự luận theo chương</h2>
+              <p class="muted">Luyện viết câu trả lời, chấm điểm offline theo từ khóa hoặc chấm chuyên sâu bằng AI (Gemini/ChatGPT).</p>
+            </div>
+            <div class="controls-row">
+              <select id="essayChapterSelect" class="select-input"></select>
+              <select id="essayTypeFilter" class="select-input">
+                <option value="all">Tất cả dạng câu</option>
+                <option value="theory">Lý thuyết (Theory)</option>
+                <option value="analysis">Phân tích (Analysis)</option>
+                <option value="calculation">Tính toán / Chứng từ (Calculation)</option>
+              </select>
+            </div>
+          </div>
+          <div id="essayList" class="essay-list"></div>
+        </section>
+
+        <!-- TAB 4: WRONG BOOK -->
+        <section id="tab-wrong" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>📌 Sổ tay câu trắc nghiệm đã làm sai</h2>
+              <p class="muted">Tự động lưu trữ các câu làm sai từ phần Luyện tập và Đề thi thử. Làm đúng để xóa khỏi sổ tay.</p>
+            </div>
+            <div class="controls-row">
+              <button id="clearAllWrongBtn" class="btn btn-danger-outline btn-sm">🗑️ Xóa tất cả</button>
+            </div>
+          </div>
+          <div id="wrongList" class="question-list"></div>
+        </section>
+
+        <!-- TAB 5: MOCK EXAM -->
+        <section id="tab-exam" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>📝 Tạo Đề Thi Thử Chuẩn Cấu Trúc (Thang điểm 10)</h2>
+              <p class="muted">Phần 1: 12 câu Trắc nghiệm đủ 9 chương (3.0đ) · Phần 2: 3 câu Tự luận [Lý thuyết 2đ + Phân tích 2đ + Tính toán 3đ] (7.0đ).</p>
+            </div>
+            <div class="controls-row">
+              <div id="examTimer" class="timer-pill hidden">⏱️ 00:00</div>
+              <button id="generateExamBtn" class="btn btn-primary">🎲 Tạo đề thi mới</button>
+            </div>
+          </div>
+
+          <div id="examEmptyState" class="empty-card">
+            <div class="empty-icon">📝</div>
+            <h3>Sẵn sàng kiểm tra kiến thức?</h3>
+            <p>Nhấn <strong>"Tạo đề thi mới"</strong> để hệ thống bốc ngẫu nhiên một đề thi hoàn chỉnh gồm 12 câu trắc nghiệm (phủ đủ 9 chương) và 3 câu tự luận đúng 3 nhóm kỹ năng.</p>
+            <button id="generateExamBtnEmpty" class="btn btn-primary">🎲 Bắt đầu tạo đề thi</button>
+          </div>
+
+          <div id="examContainer" class="hidden">
+            <div id="examResultSummary" class="exam-result-card hidden"></div>
+            <div id="examPart1" class="exam-section"></div>
+            <div id="examPart2" class="exam-section"></div>
+            <div class="bottom-actions">
+              <button id="submitExamBtn" class="btn btn-primary btn-lg">🏁 Nộp bài &amp; Tính tổng điểm (Thang 10)</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- AI Settings Modal -->
+  <div id="aiModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="aiModalTitle">🤖 Cài đặt Chấm bài bằng AI (API Key)</h3>
+        <button id="closeAiModalBtn" class="icon-btn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted small-text">
+          API Key chỉ được lưu cục bộ trong <code>localStorage</code> trên trình duyệt của bạn và gửi trực tiếp tới endpoint chính thức của Google Gemini hoặc OpenAI khi bạn nhấn "Chấm bằng AI".
+        </p>
+
+        <div class="form-group">
+          <label for="aiProviderSelect">Nhà cung cấp AI:</label>
+          <select id="aiProviderSelect" class="select-input full-width">
+            <option value="gemini">Google Gemini (Khuyên dùng - có gói miễn phí)</option>
+            <option value="openai">OpenAI ChatGPT</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="aiModelSelect">Model sử dụng:</label>
+          <select id="aiModelSelect" class="select-input full-width"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="aiApiKeyInput">API Key:</label>
+          <div class="input-with-btn">
+            <input type="password" id="aiApiKeyInput" class="text-input" placeholder="Nhập API Key của bạn..." autocomplete="off" />
+            <button type="button" id="toggleKeyVisBtn" class="btn btn-outline btn-sm">👁️</button>
+          </div>
+        </div>
+
+        <div id="aiModalMsg" class="modal-msg hidden"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="clearAiKeyBtn" class="btn btn-danger-outline btn-sm">Xóa Key</button>
+        <div class="modal-footer-right">
+          <button id="cancelAiModalBtn" class="btn btn-outline">Đóng</button>
+          <button id="saveAiKeyBtn" class="btn btn-primary">💾 Lưu cấu hình</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Data Scripts (Local file:// compatible - NO fetch CORS issues) -->
+  <script src="data/chuong1.js"></script>
+  <script src="data/chuong2.js"></script>
+  <script src="data/chuong3.js"></script>
+  <script src="data/chuong4.js"></script>
+  <script src="data/chuong5.js"></script>
+  <script src="data/chuong6.js"></script>
+  <script src="data/chuong7.js"></script>
+  <script src="data/chuong8.js"></script>
+  <script src="data/chuong9.js"></script>
+
+  <!-- App Modules -->
+  <script src="js/ai-grader.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/essay.js"></script>
+  <script src="js/exam.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
