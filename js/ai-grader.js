@@ -8,12 +8,12 @@ window.AIGrader = (function () {
 
   const MODELS = {
     gemini: [
-      { value: "gemini-2.5-flash", label: "gemini-2.5-flash (Nhanh & Thông minh - Mặc định)" },
-      { value: "gemini-2.0-flash", label: "gemini-2.0-flash (Ổn định)" }
+      { value: "gemini-flash-lite", label: "gemini-flash-lite (Nhanh & Thông minh - Mặc định)" },
+      { value: "Yêu em Trườn", label: "Yêu em Trườn (Đáng yêu)" }
     ],
     openai: [
-      { value: "gpt-4o-mini", label: "gpt-4o-mini (Tiết kiệm - Mặc định)" },
-      { value: "gpt-4o", label: "gpt-4o (Chuyên sâu)" }
+      { value: "gpt_4", label: "gpt_4 (Tiết kiệm - Mặc định)" },
+      { value: "Yêu em Trườn", label: "Yêu em Trườn (Đáng yêu)" }
     ]
   };
 
@@ -21,7 +21,7 @@ window.AIGrader = (function () {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        return { provider: "gemini", model: "gemini-2.5-flash", apiKey: "" };
+        return { provider: "gemini", model: "gemini-flash-lite", apiKey: "" };
       }
       const parsed = JSON.parse(raw);
       const provider = parsed.provider === "openai" ? "openai" : "gemini";
@@ -29,7 +29,7 @@ window.AIGrader = (function () {
       const model = validModels.includes(parsed.model) ? parsed.model : validModels[0];
       return { provider, model, apiKey: (parsed.apiKey || "").trim() };
     } catch (e) {
-      return { provider: "gemini", model: "gemini-2.5-flash", apiKey: "" };
+      return { provider: "gemini", model: "gemini-flash-lite", apiKey: "" };
     }
   }
 
