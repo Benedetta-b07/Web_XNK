@@ -294,6 +294,22 @@ window.XNK_DATA.chuong6 = {
       options: ["60 ngày kể từ ngày ký hợp đồng", "60 ngày kể từ ngày hối phiếu được người bị ký phát nhìn thấy và ký chấp nhận", "60 ngày kể từ ngày hàng cập cảng đến", "Thanh toán ngay lập tức trong 24 giờ"],
       correctIndex: 1,
       explanation: "'After sight' nghĩa là sau ngày nhìn thấy — mốc tính 60 ngày bắt đầu từ ngày Drawee nhìn thấy và ký chấp nhận hối phiếu."
+    },
+    {
+      id: "c6_q31",
+      chapter: 6,
+      question: "Hối phiếu 'trả ngay' (At sight) yêu cầu thanh toán khi nào?",
+      options: ["Sau 30 ngày", "Ngay khi người trả tiền nhìn thấy (xuất trình) hối phiếu", "Khi hàng về đến cảng", "Khi ký hợp đồng"],
+      correctIndex: 1,
+      explanation: "Hối phiếu trả ngay (Sight Draft / At sight) yêu cầu người bị ký phát thanh toán ngay lập tức khi hối phiếu được xuất trình hợp lệ."
+    },
+    {
+      id: "c6_q32",
+      chapter: 6,
+      question: "'Chấp nhận' (Acceptance) hối phiếu là hành động của ai?",
+      options: ["Người ký phát", "Người trả tiền (ký tên lên mặt trước hối phiếu xác nhận đồng ý thanh toán)", "Người thụ hưởng", "Ngân hàng thu hộ"],
+      correctIndex: 1,
+      explanation: "Chấp nhận hối phiếu là hành vi pháp lý của Người bị ký phát/Người trả tiền (Drawee) ký xác nhận 'ACCEPTED' lên mặt trước hối phiếu kỳ hạn để cam kết trả tiền khi đáo hạn."
     }
   ],
   essays: [

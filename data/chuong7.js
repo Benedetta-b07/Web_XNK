@@ -298,6 +298,14 @@ window.XNK_DATA.chuong7 = {
       options: ["Cả hai đều có ngân hàng cam kết trả tiền độc lập", "Trong cả hai phương thức, người bán đều giao hàng trước, mất quyền kiểm soát hàng hóa trước khi nhận tiền và chịu rủi ro tín dụng lớn từ người mua", "Cả hai đều bị điều chỉnh bởi URC 522", "Cả hai đều bắt buộc người mua ký quỹ 100%"],
       correctIndex: 1,
       explanation: "Cả Ghi sổ và T/T trả sau đều là hình thức bán chịu không có bảo đảm ngân hàng, đặt rủi ro tín dụng cao lên vai nhà xuất khẩu."
+    },
+    {
+      id: "c7_q31",
+      chapter: 7,
+      question: "Phương thức thanh toán nào cho phép người mua kiểm tra hàng hóa trước khi trả tiền (mà không cần sự đồng ý đặc biệt của người bán)?",
+      options: ["T/T trả trước", "L/C", "Nhờ thu D/P", "Ghi sổ hoặc Chuyển tiền trả sau (T/T after shipment)"],
+      correctIndex: 3,
+      explanation: "Trong phương thức Ghi sổ (Open Account) và Chuyển tiền trả sau, người mua nhận hàng và bộ chứng từ trước nên có thể kiểm tra thực tế hàng hóa rồi mới thực hiện thanh toán."
     }
   ],
   essays: [

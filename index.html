@@ -16,7 +16,7 @@
           <span class="brand-icon">🌐</span>
           <div>
             <h1>Ôn Thi XNK &amp; TTQT</h1>
-            <p class="brand-sub">9 Chương · 270 Trắc nghiệm · 90 Tự luận · Đề thi chuẩn PTIT</p>
+            <p class="brand-sub" id="brandSubText">9 Chương · 313 Trắc nghiệm · 90 Tự luận · Đề thi chuẩn PTIT</p>
           </div>
         </div>
       </div>
@@ -61,7 +61,7 @@
         <div class="sidebar-footer">
           <div class="stat-box">
             <div class="stat-row"><span>Tổng số chương:</span><strong id="statChapters">9</strong></div>
-            <div class="stat-row"><span>Ngân hàng MCQ:</span><strong id="statMcqs">270</strong></div>
+            <div class="stat-row"><span>Ngân hàng MCQ:</span><strong id="statMcqs">313</strong></div>
             <div class="stat-row"><span>Ngân hàng Tự luận:</span><strong id="statEssays">90</strong></div>
           </div>
         </div>
@@ -89,7 +89,7 @@
           <div class="panel-header">
             <div>
               <h2>✅ Bài tập Trắc nghiệm theo chương</h2>
-              <p class="muted">Mỗi chương gồm 30 câu hỏi kèm giải thích. Câu làm sai sẽ tự động lưu vào Sổ tay câu sai.</p>
+              <p class="muted" id="quizChapterDesc">Luyện tập trắc nghiệm theo từng chương kèm giải thích. Câu làm sai sẽ tự động lưu vào Sổ tay câu sai.</p>
             </div>
             <div class="controls-row">
               <select id="quizChapterSelect" class="select-input"></select>
@@ -135,7 +135,8 @@
               <h2>📌 Sổ tay câu trắc nghiệm đã làm sai</h2>
               <p class="muted">Tự động lưu trữ các câu làm sai từ phần Luyện tập và Đề thi thử. Làm đúng để xóa khỏi sổ tay.</p>
             </div>
-            <div class="controls-row">
+            <div class="controls-row wrong-header-actions">
+              <button id="clearCorrectWrongBtn" class="btn btn-success btn-sm" disabled>✓ Xóa câu đã đúng (0)</button>
               <button id="clearAllWrongBtn" class="btn btn-danger-outline btn-sm">🗑️ Xóa tất cả</button>
             </div>
           </div>

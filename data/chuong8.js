@@ -301,6 +301,38 @@ window.XNK_DATA.chuong8 = {
       options: ["Không được phép có dung sai (0%)", "± 5% về số lượng nhưng tổng số tiền thanh toán không được vượt quá USD 300,000", "± 10% về cả số lượng và số tiền", "± 20% về số lượng"],
       correctIndex: 1,
       explanation: "Điều 30b UCP 600 cho phép dung sai mặc định ±5% về số lượng đối với hàng rời (không quy định theo đơn vị bao kiện/chiếc), với điều kiện tổng số tiền đòi thanh toán không vượt quá trị giá L/C."
+    },
+    {
+      id: "c8_q31",
+      chapter: 8,
+      question: "Nguyên tắc 'Tuân thủ nghiêm ngặt' (Strict Compliance) trong L/C nghĩa là gì?",
+      options: ["Hàng hóa phải đúng chất lượng tuyệt đối", "Bộ chứng từ xuất trình phải hoàn toàn phù hợp với các điều khoản của L/C và quy tắc UCP", "Người mua phải trả tiền đúng hạn", "Tàu phải chạy đúng lịch"],
+      correctIndex: 1,
+      explanation: "Nguyên tắc Tuân thủ nghiêm ngặt đòi hỏi bộ chứng từ xuất trình (Complying Presentation) phải tuân thủ chính xác các điều khoản của L/C, UCP 600 và tập quán ISBP."
+    },
+    {
+      id: "c8_q32",
+      chapter: 8,
+      question: "Trong thanh toán quốc tế, 'Người hưởng lợi' (Beneficiary) trong L/C thường là ai?",
+      options: ["Người nhập khẩu", "Người xuất khẩu", "Ngân hàng mở L/C", "Công ty bảo hiểm"],
+      correctIndex: 1,
+      explanation: "Beneficiary (Người hưởng lợi) trong L/C là người xuất khẩu (người bán) — chủ thể được hưởng khoản tiền thanh toán từ Ngân hàng phát hành khi xuất trình bộ chứng từ phù hợp."
+    },
+    {
+      id: "c8_q33",
+      chapter: 8,
+      question: "Thư tín dụng (L/C) là cam kết thanh toán của ai?",
+      options: ["Người nhập khẩu", "Ngân hàng phát hành (Issuing Bank)", "Ngân hàng thông báo", "Người xuất khẩu"],
+      correctIndex: 1,
+      explanation: "Theo Điều 2 UCP 600, L/C là cam kết thanh toán không thể hủy ngang và độc lập của Ngân hàng phát hành (Issuing Bank)."
+    },
+    {
+      id: "c8_q34",
+      chapter: 8,
+      question: "Trong L/C giáp lưng (Back-to-Back L/C), L/C thứ hai được mở dựa trên cơ sở nào?",
+      options: ["Tài sản thế chấp của người trung gian", "L/C gốc (L/C thứ nhất) do người mua cuối cùng mở", "Uy tín của người bán", "Vốn nhà nước"],
+      correctIndex: 1,
+      explanation: "Trong giao dịch qua trung gian, người trung gian dùng L/C gốc (Master L/C) do người mua cuối mở làm cơ sở đảm bảo để yêu cầu ngân hàng mở L/C thứ hai (Back-to-Back L/C) cho nhà cung cấp thực tế."
     }
   ],
   essays: [

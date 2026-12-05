@@ -124,10 +124,17 @@ window.AppUtils = (function () {
       if (sel) sel.innerHTML = optionsHtml;
     });
 
-    // Update sidebar stats
-    document.getElementById("statChapters").textContent = String(chapters.length);
-    document.getElementById("statMcqs").textContent = String(getAllMcqs().length);
-    document.getElementById("statEssays").textContent = String(getAllEssays().length);
+    // Update sidebar stats & topbar subtitle dynamically
+    const totalChapters = chapters.length;
+    const totalMcqs = getAllMcqs().length;
+    const totalEssays = getAllEssays().length;
+    document.getElementById("statChapters").textContent = String(totalChapters);
+    document.getElementById("statMcqs").textContent = String(totalMcqs);
+    document.getElementById("statEssays").textContent = String(totalEssays);
+    const brandSub = document.getElementById("brandSubText");
+    if (brandSub) {
+      brandSub.textContent = `${totalChapters} Chương · ${totalMcqs} Trắc nghiệm · ${totalEssays} Tự luận · Đề thi chuẩn PTIT`;
+    }
   }
 
   // ==================== AI SETTINGS MODAL ====================

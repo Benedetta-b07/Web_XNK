@@ -296,6 +296,22 @@ html, body {
   background: var(--success);
   color: #ffffff;
 }
+.btn-success:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.btn-success:disabled {
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  opacity: 0.75;
+}
+
+.wrong-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
 
 .btn-outline {
   background: var(--surface);

@@ -305,6 +305,38 @@ window.XNK_DATA.chuong2 = {
       options: ["Bên bán cung cấp máy móc/thiết bị và đồng ý nhận thanh toán bằng chính sản phẩm do máy móc đó sản xuất ra", "Hai bên trao đổi trực tiếp hai lô hàng nông sản ngang giá", "Bên bán giao hàng cho đại lý giữ hộ trong kho", "Bên mua thanh toán 100% bằng tiền mặt trước khi giao hàng"],
       correctIndex: 0,
       explanation: "Buy-back (Mua lại sản phẩm) là hình thức bên xuất khẩu cung cấp thiết bị, dây chuyền công nghệ và nhận thanh toán bằng sản phẩm đầu ra của chính dây chuyền đó."
+    },
+    {
+      id: "c2_q31",
+      chapter: 2,
+      question: "Đấu giá quốc tế thường áp dụng cho các mặt hàng nào?",
+      options: ["Hàng tiêu dùng hàng ngày", "Hàng hóa khó định giá, đặc thù (lông thú, đồ cổ, nghệ thuật...)", "Xăng dầu", "Gạo"],
+      correctIndex: 1,
+      explanation: "Đấu giá quốc tế phù hợp với các mặt hàng không thể tiêu chuẩn hóa đồng nhất, khó định giá sẵn và mang tính đặc thù cao (đồ cổ, tác phẩm nghệ thuật, lông thú, gỗ quý...)."
+    },
+    {
+      id: "c2_q32",
+      chapter: 2,
+      question: "Trong giao dịch qua trung gian, 'Đại lý' (Agent) khác 'Nhà phân phối' (Distributor) ở điểm nào cơ bản nhất?",
+      options: ["Đại lý sở hữu hàng hóa, Nhà phân phối không sở hữu", "Đại lý hành động nhân danh người ủy thác và hưởng hoa hồng; Nhà phân phối mua đứt bán đoạn và hưởng chênh lệch giá", "Đại lý không được ký hợp đồng", "Nhà phân phối chỉ làm môi giới"],
+      correctIndex: 1,
+      explanation: "Đại lý không sở hữu hàng mà bán hộ để hưởng hoa hồng (commission); còn Nhà phân phối mua đứt hàng hóa (sở hữu hàng) và tự bán lại để hưởng chênh lệch giá."
+    },
+    {
+      id: "c2_q33",
+      chapter: 2,
+      question: "Loại hình giao dịch nào mà hàng hóa được nhập về để phục vụ dự án, triển lãm rồi xuất lại, không nhằm mục đích kinh doanh mua bán lại?",
+      options: ["Tái xuất", "Tạm nhập - Tái xuất", "Chuyển khẩu", "Gia công"],
+      correctIndex: 1,
+      explanation: "Tạm nhập - Tái xuất phi thương mại áp dụng cho hàng hóa nhập tạm vào Việt Nam phục vụ hội chợ, triển lãm, dự án thi công, sau đó tái xuất trả lại nước ngoài."
+    },
+    {
+      id: "c2_q34",
+      chapter: 2,
+      question: "Điều kiện tiên quyết để thực hiện kinh doanh Tái xuất là gì?",
+      options: ["Phải có nhà máy sản xuất", "Phải có hợp đồng xuất khẩu và hợp đồng nhập khẩu song song (hoặc dự kiến chắc chắn)", "Phải là doanh nghiệp nhà nước", "Phải có tàu biển riêng"],
+      correctIndex: 1,
+      explanation: "Kinh doanh tái xuất là tam giác thương mại, đòi hỏi thương nhân phải thiết lập hai hợp đồng mua (nhập khẩu) và bán (xuất khẩu) song song hoặc có đầu ra chắc chắn."
     }
   ],
   essays: [

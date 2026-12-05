@@ -307,6 +307,38 @@ window.XNK_DATA.chuong4 = {
       options: ["Giúp ngân hàng không cần phải đi kiểm tra hàng hóa thực tế tại cảng mà vẫn đảm bảo tốc độ và tính khách quan khi xử lý thanh toán", "Cho phép người bán gửi giấy trắng vẫn được nhận tiền", "Giúp người mua không phải làm thủ tục hải quan", "Loại bỏ hoàn toàn nhu cầu vận tải biển"],
       correctIndex: 0,
       explanation: "Ngân hàng chỉ có chuyên môn về tài chính/chứng từ chứ không chuyên về hàng hóa; giao dịch trên chứng từ giúp chuẩn hóa, nhanh chóng và khách quan."
+    },
+    {
+      id: "c4_q31",
+      chapter: 4,
+      question: "Trong hợp đồng thương mại, điều kiện thanh toán 'Trả ngay' (At sight) có nghĩa là gì?",
+      options: ["Trả tiền trước khi giao hàng", "Trả tiền ngay khi người bán hoàn thành nghĩa vụ giao hàng hoặc xuất trình bộ chứng từ hợp lệ", "Trả tiền sau 30 ngày", "Trả tiền vào cuối năm"],
+      correctIndex: 1,
+      explanation: "Thanh toán ngay (At sight) yêu cầu người mua/ngân hàng trả tiền ngay khi người bán hoàn thành giao hàng hoặc xuất trình bộ chứng từ/hối phiếu trả ngay hợp lệ."
+    },
+    {
+      id: "c4_q32",
+      chapter: 4,
+      question: "Thanh toán quốc tế là hoạt động phục vụ trực tiếp cho lĩnh vực nào?",
+      options: ["Sản xuất nội địa", "Thương mại quốc tế (Xuất nhập khẩu, đầu tư và các quan hệ kinh tế đối ngoại)", "Tiết kiệm dân cư", "Quản lý hành chính"],
+      correctIndex: 1,
+      explanation: "Thanh toán quốc tế là mạch máu phục vụ trực tiếp cho thương mại quốc tế (XNK hàng hóa, dịch vụ), đầu tư quốc tế và các quan hệ kinh tế đối ngoại."
+    },
+    {
+      id: "c4_q33",
+      chapter: 4,
+      question: "SWIFT Code dùng để làm gì trong thanh toán quốc tế?",
+      options: ["Mã hóa hàng hóa", "Định danh ngân hàng để thực hiện chuyển tiền điện tín an toàn", "Mã bưu chính", "Mã số thuế"],
+      correctIndex: 1,
+      explanation: "SWIFT Code (BIC - Bank Identifier Code) là mã định danh duy nhất của từng ngân hàng/chi nhánh trên toàn cầu giúp định tuyến điện chuyển tiền và L/C chính xác, bảo mật."
+    },
+    {
+      id: "c4_q34",
+      chapter: 4,
+      question: "'Người không cư trú' (Non-resident) giao dịch với 'Người cư trú' là bản chất của quan hệ nào?",
+      options: ["Thanh toán nội địa", "Thanh toán quốc tế", "Chuyển tiền nội bộ", "Gửi tiết kiệm"],
+      correctIndex: 1,
+      explanation: "Theo Pháp lệnh Ngoại hối và thông lệ quốc tế, giao dịch thanh toán phát sinh giữa Người cư trú và Người không cư trú mang bản chất của quan hệ Thanh toán quốc tế."
     }
   ],
   essays: [

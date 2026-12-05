@@ -78,6 +78,11 @@ window.QuizModule = (function () {
     scoreBar.classList.add("hidden");
     submitBtn.disabled = false;
 
+    const descEl = document.getElementById("quizChapterDesc");
+    if (descEl) {
+      descEl.textContent = `Chương ${ch.id} hiện có ${ch.mcqs.length} câu hỏi trắc nghiệm kèm giải thích. Câu làm sai sẽ tự động lưu vào Sổ tay câu sai.`;
+    }
+
     const instantMode = document.getElementById("quizInstantMode")?.checked;
 
     listEl.innerHTML = ch.mcqs.map((q, idx) => {
@@ -191,9 +196,53 @@ window.QuizModule = (function () {
   }
 
   // ==================== SỔ TAY CÂU SAI ====================
+  const masteredInSession = new Set();
+
+  function updateClearCorrectButton() {
+    const btn = document.getElementById("clearCorrectWrongBtn");
+    if (!btn) return;
+    const count = masteredInSession.size;
+    btn.textContent = `✓ Xóa câu đã đúng (${count})`;
+    btn.disabled = count === 0;
+  }
+
+  function clearMasteredWrong() {
+    if (masteredInSession.size === 0) return;
+    const removedCount = masteredInSession.size;
+    const remaining = getWrongIds().filter(id => !masteredInSession.has(id));
+    saveWrongIds(remaining);
+    masteredInSession.clear();
+    renderWrongBook();
+    window.AppUtils?.showToast(`Đã xóa ${removedCount} câu đã làm đúng khỏi Sổ tay câu sai!`);
+  }
+
+  function removeSingleWrongCard(qid, toastMsg) {
+    removeWrongId(qid);
+    masteredInSession.delete(qid);
+    updateClearCorrectButton();
+
+    if (getWrongIds().length === 0) {
+      renderWrongBook();
+    } else {
+      document.getElementById(`wrong-card-${qid}`)?.remove();
+      // Cập nhật lại số thứ tự hiển thị của các card còn lại
+      const listEl = document.getElementById("wrongList");
+      listEl?.querySelectorAll(".card .q-title").forEach((titleEl, i) => {
+        titleEl.textContent = titleEl.textContent.replace(/^Câu sai #\d+:/, `Câu sai #${i + 1}:`);
+      });
+    }
+
+    if (toastMsg) {
+      window.AppUtils?.showToast(toastMsg);
+    }
+  }
+
   function renderWrongBook() {
     const listEl = document.getElementById("wrongList");
     if (!listEl) return;
+
+    masteredInSession.clear();
+    updateClearCorrectButton();
 
     const wrongIds = getWrongIds();
     updateWrongBadge(wrongIds.length);
@@ -256,6 +305,13 @@ window.QuizModule = (function () {
 
         const fb = document.getElementById(`wrong-fb-${qid}`);
         const isRight = optIdx === q.correctIndex;
+        if (isRight) {
+          masteredInSession.add(qid);
+        } else {
+          masteredInSession.delete(qid);
+        }
+        updateClearCorrectButton();
+
         fb.className = "explanation-box";
         fb.innerHTML = `
           <strong>${isRight ? "✅ Chính xác! Bạn đã nắm vững câu này." : "❌ Vẫn chưa đúng, hãy đọc kỹ giải thích nhé!"}</strong>
@@ -265,9 +321,7 @@ window.QuizModule = (function () {
         `;
 
         fb.querySelector(".confirm-remove-btn")?.addEventListener("click", () => {
-          removeWrongId(qid);
-          renderWrongBook();
-          window.AppUtils?.showToast("Đã xóa câu hỏi khỏi Sổ tay câu sai!");
+          removeSingleWrongCard(qid, "Đã xóa câu hỏi khỏi Sổ tay câu sai!");
         });
       });
     });
@@ -275,8 +329,7 @@ window.QuizModule = (function () {
     listEl.querySelectorAll(".remove-wrong-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const qid = btn.getAttribute("data-qid");
-        removeWrongId(qid);
-        renderWrongBook();
+        removeSingleWrongCard(qid);
       });
     });
   }
@@ -292,6 +345,7 @@ window.QuizModule = (function () {
       loadChapter(currentChapterId);
     });
     document.getElementById("quizSubmitBtn")?.addEventListener("click", submitQuiz);
+    document.getElementById("clearCorrectWrongBtn")?.addEventListener("click", clearMasteredWrong);
     document.getElementById("clearAllWrongBtn")?.addEventListener("click", () => {
       if (getWrongIds().length === 0) return;
       if (confirm("Bạn có chắc muốn xóa toàn bộ danh sách câu trắc nghiệm đã làm sai?")) {
@@ -300,6 +354,7 @@ window.QuizModule = (function () {
     });
 
     updateWrongBadge();
+    updateClearCorrectButton();
     loadChapter(1);
   }
 

@@ -296,6 +296,78 @@ window.XNK_DATA.chuong5 = {
       options: ["NER tính theo USD còn RER tính theo EUR", "NER chưa điều chỉnh theo tương quan lạm phát/mức giá giữa hai nước, còn RER đã điều chỉnh theo tương quan lạm phát", "RER chỉ dùng cho ngân hàng trung ương, không liên quan đến xuất khẩu", "NER luôn nhỏ hơn RER"],
       correctIndex: 1,
       explanation: "RER = NER × (P*/P) điều chỉnh tỷ giá danh nghĩa theo mức giá cả (lạm phát) hai nước, phản ánh chính xác sức cạnh tranh hàng hóa quốc tế."
+    },
+    {
+      id: "c5_q31",
+      chapter: 5,
+      question: "Biết tỷ giá EUR/USD = 1.1000 và GBP/USD = 1.3000. Tỷ giá chéo EUR/GBP là bao nhiêu?",
+      options: ["1.1818", "1.4300", "0.8462", "0.2000"],
+      correctIndex: 2,
+      explanation: "EUR và GBP cùng là đồng tiền yết giá (đứng trước USD) → EUR/GBP = (EUR/USD) / (GBP/USD) = 1.1000 / 1.3000 ≈ 0.8462."
+    },
+    {
+      id: "c5_q32",
+      chapter: 5,
+      question: "Tỷ giá mua tiền mặt (Cash buying rate) của ngân hàng so với Tỷ giá mua chuyển khoản (Telegraphic transfer buying rate) thường như thế nào?",
+      options: ["Cao hơn", "Thấp hơn (do chi phí kiểm đếm, lưu kho tiền mặt)", "Bằng nhau", "Không liên quan"],
+      correctIndex: 1,
+      explanation: "Khi mua ngoại tệ tiền mặt, ngân hàng chịu thêm chi phí kiểm đếm, bảo quản, vận chuyển và rủi ro tiền giả nên tỷ giá mua tiền mặt luôn thấp hơn tỷ giá mua chuyển khoản."
+    },
+    {
+      id: "c5_q33",
+      chapter: 5,
+      question: "Tổn thất giao dịch (Transaction exposure) là gì?",
+      options: ["Rủi ro khi chuyển đổi báo cáo tài chính", "Rủi ro phát sinh từ các khoản phải thu, phải trả bằng ngoại tệ đã cam kết khi tỷ giá biến động", "Rủi ro cạnh tranh dài hạn", "Rủi ro mất hàng"],
+      correctIndex: 1,
+      explanation: "Tổn thất/rủi ro giao dịch (Transaction Exposure) phát sinh khi tỷ giá thay đổi giữa thời điểm ký hợp đồng cam kết thu/chi ngoại tệ và thời điểm thanh toán thực tế."
+    },
+    {
+      id: "c5_q34",
+      chapter: 5,
+      question: "Nghiệp vụ Swap (Hoán đổi) tiền tệ là sự kết hợp của?",
+      options: ["Hai giao dịch giao ngay", "Một giao dịch giao ngay và một giao dịch kỳ hạn (ngược chiều)", "Hai giao dịch kỳ hạn cùng chiều", "Mua và bán quyền chọn"],
+      correctIndex: 1,
+      explanation: "Hoán đổi ngoại tệ (FX Swap) kết hợp đồng thời một giao dịch mua/bán giao ngay (Spot) và một giao dịch bán/mua kỳ hạn (Forward) ngược chiều của cùng một cặp tiền tệ."
+    },
+    {
+      id: "c5_q35",
+      chapter: 5,
+      question: "Biết tỷ giá GBP/USD = 1.3000 và USD/CAD = 1.2500. Tỷ giá chéo GBP/CAD là bao nhiêu?",
+      options: ["1.6250", "1.3541", "0.9615", "1.7875"],
+      correctIndex: 0,
+      explanation: "GBP đứng trước USD, CAD đứng sau USD (khác vị trí) → nhân thuận: GBP/CAD = 1.3000 × 1.2500 = 1.6250."
+    },
+    {
+      id: "c5_q36",
+      chapter: 5,
+      question: "Biết USD/CHF = 0.9000/0.9100 và USD/JPY = 145.00/146.00. Tỷ giá mua (Bid rate) của CHF/JPY là bao nhiêu?",
+      options: ["159.34", "161.11", "162.22", "160.44"],
+      correctIndex: 0,
+      explanation: "CHF và JPY cùng là đồng định giá (TH1) → Bid(CHF/JPY) = Bid(USD/JPY) / Ask(USD/CHF) = 145.00 / 0.9100 ≈ 159.34."
+    },
+    {
+      id: "c5_q37",
+      chapter: 5,
+      question: "Tỷ giá thị trường: GBP/USD = 1.3000, USD/VND = 24,000. Tại một ngân hàng thương mại A, tỷ giá niêm yết GBP/VND là 31,000. Hành động kinh doanh chênh lệch giá (Arbitrage) nào sau đây là hợp lý?",
+      options: ["Mua GBP bằng VND tại NH A, bán GBP lấy USD trên thị trường rồi đổi sang VND", "Bán GBP tại NH A, mua lại trên thị trường quốc tế", "Không có cơ hội kinh doanh chênh lệch giá", "Mua USD tại NH A"],
+      correctIndex: 0,
+      explanation: "Tỷ giá chéo thị trường GBP/VND = 1.3000 × 24,000 = 31,200 VND/GBP > 31,000 tại NH A. Do đó mua rẻ GBP tại NH A (31,000 VND) rồi bán trên thị trường (thu 31,200 VND) sẽ lãi 200 VND/GBP."
+    },
+    {
+      id: "c5_q38",
+      chapter: 5,
+      question: "Biết tỷ giá USD/CAD = 1.3000/1.3100. Tỷ giá niêm yết của CAD/USD (Bid/Ask) sẽ là:",
+      options: ["0.7634/0.7692", "0.7692/0.7634", "1.3100/1.3000", "0.7634/0.7634"],
+      correctIndex: 0,
+      explanation: "Tỷ giá nghịch đảo: Bid(CAD/USD) = 1 / Ask(USD/CAD) = 1 / 1.3100 ≈ 0.7634; Ask(CAD/USD) = 1 / Bid(USD/CAD) = 1 / 1.3000 ≈ 0.7692."
+    },
+    {
+      id: "c5_q39",
+      chapter: 5,
+      question: "Biết USD/VND = 24,000/24,100 và EUR/USD = 1.0500/1.0600. Tỷ giá mua (Bid rate) của EUR/VND là bao nhiêu?",
+      options: ["25,200", "25,546", "25,305", "25,440"],
+      correctIndex: 0,
+      explanation: "EUR và VND ở hai vị trí khác nhau so với USD (TH3: nhân thuận) → Bid(EUR/VND) = Bid(EUR/USD) × Bid(USD/VND) = 1.0500 × 24,000 = 25,200."
     }
   ],
   essays: [

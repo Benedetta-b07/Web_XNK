@@ -307,6 +307,46 @@ window.XNK_DATA.chuong1 = {
       options: ["Chỉ các giao dịch mua bán hàng hóa hữu hình", "Các quan hệ kinh tế, thương mại, dịch vụ hoặc phi thương mại giữa các chủ thể ở các quốc gia khác nhau", "Các giao dịch chuyển tiền nội bộ trong một tỉnh", "Chỉ các khoản viện trợ không hoàn lại của Chính phủ"],
       correctIndex: 1,
       explanation: "TTQT bao gồm cả thanh toán mậu dịch (hàng hóa, dịch vụ) và phi mậu dịch (kiều hối, du lịch, viện trợ...) giữa các chủ thể ở các quốc gia khác nhau."
+    },
+    {
+      id: "c1_q31",
+      chapter: 1,
+      question: "Xuất khẩu tại chỗ là gì?",
+      options: ["Bán hàng cho thương nhân nước ngoài nhưng hàng hóa giao tại Việt Nam theo chỉ định", "Mang hàng ra nước ngoài bán tại hội chợ", "Bán hàng trong siêu thị nội địa", "Xuất khẩu lao động"],
+      correctIndex: 0,
+      explanation: "Xuất khẩu tại chỗ là hoạt động doanh nghiệp Việt Nam bán hàng cho thương nhân nước ngoài nhưng theo chỉ định của họ, giao hàng trực tiếp cho một doanh nghiệp khác tại Việt Nam."
+    },
+    {
+      id: "c1_q32",
+      chapter: 1,
+      question: "Bản chất của hoạt động xuất nhập khẩu là gì?",
+      options: ["Là hoạt động đầu tư vốn ra nước ngoài", "Là hình thức thương mại quốc tế, trao đổi hàng hóa/dịch vụ qua biên giới nhằm mục đích lợi nhuận", "Là hoạt động viện trợ không hoàn lại giữa các chính phủ", "Là hoạt động du lịch quốc tế"],
+      correctIndex: 1,
+      explanation: "Bản chất của xuất nhập khẩu là hoạt động thương mại quốc tế, mua bán và trao đổi hàng hóa/dịch vụ vượt qua biên giới quốc gia vì mục tiêu lợi nhuận."
+    },
+    {
+      id: "c1_q33",
+      chapter: 1,
+      question: "Incoterms và UCP là các nguồn luật nào điều chỉnh hoạt động XNK?",
+      options: ["Luật quốc gia", "Điều ước quốc tế", "Tập quán và thông lệ quốc tế", "Luật hành chính"],
+      correctIndex: 2,
+      explanation: "Incoterms và UCP do Phòng Thương mại Quốc tế (ICC) ban hành, thuộc nguồn Tập quán và thông lệ quốc tế."
+    },
+    {
+      id: "c1_q34",
+      chapter: 1,
+      question: "Thời điểm ghi nhận doanh thu đối với kế toán doanh nghiệp xuất khẩu thường dựa trên cơ sở nào?",
+      options: ["Khi nhận được tiền đặt cọc", "Khi ký hợp đồng", "Khi chuyển giao quyền kiểm soát hàng hóa và rủi ro cho người mua (theo Incoterms)", "Khi hàng đến kho người mua"],
+      correctIndex: 2,
+      explanation: "Theo chuẩn mực kế toán, doanh thu xuất khẩu được ghi nhận khi phần lớn rủi ro và lợi ích/quyền kiểm soát hàng hóa đã chuyển giao cho người mua căn cứ theo điều kiện Incoterms."
+    },
+    {
+      id: "c1_q35",
+      chapter: 1,
+      question: "Một trong những bài học rút ra từ sự cố đứt gãy chuỗi cung ứng (như vụ kênh đào Suez) là gì?",
+      options: ["Chỉ nên giao dịch với một đối tác duy nhất", "Không cần mua bảo hiểm hàng hóa", "Cần đa dạng hóa thị trường và phương thức vận tải để phân tán rủi ro", "Chỉ sử dụng vận tải đường bộ"],
+      correctIndex: 2,
+      explanation: "Sự cố tắc nghẽn tuyến hàng hải trọng yếu cho thấy doanh nghiệp cần đa dạng hóa thị trường, nguồn cung và phương thức vận tải để giảm thiểu rủi ro đứt gãy chuỗi cung ứng."
     }
   ],
   essays: [

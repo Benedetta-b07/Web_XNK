@@ -298,6 +298,78 @@ window.XNK_DATA.chuong9 = {
       options: ["Vận đơn vô danh (Bearer B/L)", "Vận đơn theo lệnh (Order B/L)", "Vận đơn đích danh (Straight B/L — không chuyển nhượng được)", "Vận đơn đa phương thức"],
       correctIndex: 2,
       explanation: "Straight B/L (Vận đơn đích danh) chỉ giao hàng cho đúng người có tên trên ô Consignee và không thể chuyển nhượng cho bên thứ ba."
+    },
+    {
+      id: "c9_q31",
+      chapter: 9,
+      question: "Giấy chứng nhận xuất xứ (C/O) Form E dùng cho thị trường nào?",
+      options: ["ASEAN - Hàn Quốc", "ASEAN - Trung Quốc", "ASEAN - Nhật Bản", "Việt Nam - EU"],
+      correctIndex: 1,
+      explanation: "C/O Form E cấp cho hàng hóa xuất nhập khẩu trong khuôn khổ Hiệp định Thương mại hàng hóa ASEAN - Trung Quốc (ACFTA) để hưởng ưu đãi thuế quan."
+    },
+    {
+      id: "c9_q32",
+      chapter: 9,
+      question: "Luồng Vàng trong thủ tục hải quan nghĩa là gì?",
+      options: ["Miễn kiểm tra hồ sơ và hàng hóa", "Kiểm tra chi tiết hồ sơ, miễn kiểm tra thực tế hàng hóa", "Kiểm tra toàn bộ hàng hóa", "Hàng bị cấm xuất nhập khẩu"],
+      correctIndex: 1,
+      explanation: "Trên hệ thống VNACCS, Luồng Vàng yêu cầu cơ quan hải quan kiểm tra chi tiết hồ sơ chứng từ nhưng miễn kiểm tra thực tế hàng hóa."
+    },
+    {
+      id: "c9_q33",
+      chapter: 9,
+      question: "Giấy chứng nhận hun trùng (Fumigation Certificate) thường bắt buộc đối với loại hàng/bao bì nào?",
+      options: ["Hàng điện tử", "Bao bì bằng gỗ (pallet gỗ) để chống mối mọt", "Hàng chất lỏng", "Hàng sắt thép"],
+      correctIndex: 1,
+      explanation: "Chứng thư hun trùng xác nhận hàng hóa nông sản hoặc bao bì/pallet gỗ đã được xử lý khử trùng, diệt côn trùng và mối mọt theo tiêu chuẩn quốc tế (ISPM 15)."
+    },
+    {
+      id: "c9_q34",
+      chapter: 9,
+      question: "Master Bill of Lading (MBL) do ai phát hành?",
+      options: ["Người giao nhận (Forwarder)", "Hãng tàu (Shipping Line)", "Người gửi hàng", "Hải quan"],
+      correctIndex: 1,
+      explanation: "Vận đơn chủ đường biển (Master B/L - MBL) do chính Hãng tàu (Shipping Line) phát hành; còn House B/L (HBL) do công ty giao nhận (Forwarder) phát hành."
+    },
+    {
+      id: "c9_q35",
+      chapter: 9,
+      question: "Chứng từ nào xác nhận lô hàng đã được mua bảo hiểm?",
+      options: ["Hóa đơn", "Vận đơn", "Đơn bảo hiểm (Insurance Policy) hoặc Giấy chứng nhận bảo hiểm (Insurance Certificate)", "Phiếu đóng gói"],
+      correctIndex: 2,
+      explanation: "Đơn bảo hiểm (Insurance Policy) và Giấy chứng nhận bảo hiểm (Insurance Certificate) là hai chứng từ bảo hiểm chính thức xác nhận lô hàng đã được bảo hiểm."
+    },
+    {
+      id: "c9_q36",
+      chapter: 9,
+      question: "Bộ chứng từ thanh toán quốc tế thường bao gồm những gì?",
+      options: ["Hối phiếu, Hóa đơn, Vận đơn, Bảo hiểm, C/O, Phiếu đóng gói...", "Chỉ có Hóa đơn", "Hợp đồng và Email", "Giấy phép kinh doanh"],
+      correctIndex: 0,
+      explanation: "Bộ chứng từ TTQT gồm chứng từ tài chính (Hối phiếu) và chứng từ thương mại/vận tải/bảo hiểm/xuất xứ (Hóa đơn thương mại, Vận đơn, Bảo hiểm đơn, C/O, Phiếu đóng gói...)."
+    },
+    {
+      id: "c9_q37",
+      chapter: 9,
+      question: "Giấy chứng nhận kiểm dịch thực vật (Phytosanitary Certificate) do cơ quan nào cấp?",
+      options: ["Cơ quan thú y", "Cơ quan kiểm dịch thực vật", "Phòng thương mại", "Hải quan"],
+      correctIndex: 1,
+      explanation: "Giấy chứng nhận kiểm dịch thực vật do Cơ quan kiểm dịch thực vật có thẩm quyền cấp, xác nhận hàng nông sản/thực vật không mang mầm bệnh hay sâu hại."
+    },
+    {
+      id: "c9_q38",
+      chapter: 9,
+      question: "Tờ khai hải quan có các luồng nào?",
+      options: ["Xanh, Đỏ, Tím", "Xanh, Vàng, Đỏ", "Trắng, Đen, Vàng", "Cam, Xanh, Đỏ"],
+      correctIndex: 1,
+      explanation: "Hệ thống thông quan tự động VNACCS/VCIS phân luồng tờ khai hải quan thành 3 mức độ: Luồng Xanh, Luồng Vàng và Luồng Đỏ."
+    },
+    {
+      id: "c9_q39",
+      chapter: 9,
+      question: "Hóa đơn lãnh sự (Consular Invoice) nhằm mục đích gì?",
+      options: ["Xác nhận chất lượng", "Chống bán phá giá, kiểm soát giá trị tính thuế của nước nhập khẩu", "Chứng nhận vệ sinh", "Cho phép tàu cập cảng"],
+      correctIndex: 1,
+      explanation: "Hóa đơn lãnh sự có xác nhận của Lãnh sự quán nước nhập khẩu tại nước xuất khẩu, nhằm kiểm soát giá khai báo, chống gian lận thuế và chống bán phá giá."
     }
   ],
   essays: [

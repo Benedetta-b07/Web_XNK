@@ -297,6 +297,46 @@ window.XNK_DATA.chuong3 = {
       options: ["Vì giá FOB luôn cao hơn giá CIF", "Vì doanh nghiệp Việt Nam nhường quyền thuê tàu và mua bảo hiểm cho đối tác nước ngoài, làm mất cơ hội phát triển ngành logistics và bảo hiểm trong nước", "Vì FOB bị cấm trong Incoterms 2020", "Vì xuất khẩu FOB phải nộp thuế nhập khẩu ở nước ngoài"],
       correctIndex: 1,
       explanation: "Xuất FOB - Nhập CIF khiến quyền thuê tàu và mua bảo hiểm đều rơi vào tay đối tác nước ngoài, doanh nghiệp Việt Nam mất chủ động về lịch tàu, cước phí và không thu được giá trị gia tăng từ dịch vụ logistics/bảo hiểm."
+    },
+    {
+      id: "c3_q31",
+      chapter: 3,
+      question: "Trong Incoterms 2020, điều kiện nào người bán chịu chi phí vận chuyển chính nhưng không chịu rủi ro trong quá trình vận chuyển chính?",
+      options: ["FOB", "CFR, CIF, CPT, CIP", "DAP, DDP", "EXW"],
+      correctIndex: 1,
+      explanation: "Nhóm C gồm 4 điều kiện CFR, CIF, CPT, CIP có điểm chuyển rủi ro tại nơi đi tách biệt với điểm phân chia chi phí vận chuyển chính tại nơi đến."
+    },
+    {
+      id: "c3_q32",
+      chapter: 3,
+      question: "Trong điều kiện DDP, người bán KHÔNG có nghĩa vụ nào sau đây?",
+      options: ["Dỡ hàng khỏi phương tiện vận tải tại nơi đến (trừ khi có thỏa thuận khác)", "Nộp thuế nhập khẩu", "Vận chuyển hàng đến nơi quy định", "Làm thủ tục thông quan nhập khẩu"],
+      correctIndex: 0,
+      explanation: "Trong DDP, người bán giao hàng trên phương tiện vận tải sẵn sàng để dỡ tại nơi đến; nghĩa vụ dỡ hàng thuộc về người mua (chỉ có DPU bắt buộc người bán dỡ hàng)."
+    },
+    {
+      id: "c3_q33",
+      chapter: 3,
+      question: "Trong điều kiện CIP, rủi ro chuyển giao tại nơi giao hàng cho người vận chuyển, nhưng chi phí chuyển giao tại đâu?",
+      options: ["Nơi giao hàng cho người vận chuyển", "Nơi đến quy định", "Cảng đi", "Cảng đến"],
+      correctIndex: 1,
+      explanation: "CIP thuộc nhóm C dùng cho mọi phương thức vận tải: rủi ro chuyển tại nơi đi khi giao cho người chuyên chở đầu tiên, còn chi phí vận tải và bảo hiểm do người bán chịu đến nơi đến quy định."
+    },
+    {
+      id: "c3_q34",
+      chapter: 3,
+      question: "Trong điều kiện CFR, ai là người thuê tàu và trả cước phí vận tải biển?",
+      options: ["Người mua", "Người bán", "Đại lý hải quan", "Người môi giới"],
+      correctIndex: 1,
+      explanation: "CFR (Cost and Freight) yêu cầu người bán chịu trách nhiệm ký hợp đồng thuê tàu và trả cước phí vận tải biển đưa hàng tới cảng đến quy định."
+    },
+    {
+      id: "c3_q35",
+      chapter: 3,
+      question: "Chi phí dỡ hàng tại cảng đến trong điều kiện CFR do ai chịu?",
+      options: ["Luôn là người bán", "Luôn là người mua", "Người mua, trừ khi hợp đồng vận tải quy định chi phí này do người bán chịu", "Hãng tàu chịu"],
+      correctIndex: 2,
+      explanation: "Theo CFR Incoterms 2020, người mua chịu chi phí dỡ hàng tại cảng đến, trừ trường hợp chi phí dỡ hàng đã được tính gộp trong hợp đồng vận tải mà người bán ký với hãng tàu."
     }
   ],
   essays: [
