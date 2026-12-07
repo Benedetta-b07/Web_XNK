@@ -22,8 +22,9 @@
       </div>
 
       <div class="topbar-right">
-        <button id="openAiModalBtn" class="btn btn-outline btn-sm" title="Cấu hình Gemini hoặc OpenAI API Key">
-          🤖 Cài đặt AI <span id="aiStatusDot" class="status-dot"></span>
+        <button id="openAiModalBtn" class="btn btn-outline btn-sm" title="Thông tin trạng thái hệ thống AI Gemini tích hợp sẵn">
+          <span id="aiStatusDot" class="status-dot connected"></span>
+          <span id="aiHeaderLabel">🤖 AI Chấm bài: Sẵn sàng</span>
         </button>
         <button id="themeToggleBtn" class="icon-btn" title="Chuyển đổi Chế độ Sáng / Tối" aria-label="Chuyển đổi Sáng Tối">
           <span id="themeIcon">🌙</span>
@@ -176,46 +177,30 @@
     </div>
   </div>
 
-  <!-- AI Settings Modal -->
+  <!-- AI Status Info Modal (Tích hợp sẵn Gemini API - Không cần nhập Key) -->
   <div id="aiModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="aiModalTitle">🤖 Cài đặt Chấm bài bằng AI (API Key)</h3>
+        <h3 id="aiModalTitle">🤖 AI Chấm bài: Sẵn sàng</h3>
         <button id="closeAiModalBtn" class="icon-btn" aria-label="Đóng">✕</button>
       </div>
       <div class="modal-body">
-        <p class="muted small-text">
-          API Key chỉ được lưu cục bộ trong <code>localStorage</code> trên trình duyệt của bạn và gửi trực tiếp tới endpoint chính thức của Google Gemini hoặc OpenAI khi bạn nhấn "Chấm bằng AI".
+        <div id="aiStatusBox" class="ai-status-banner ok">
+          ✅ Hệ thống đã tích hợp sẵn AI Gemini để chấm tự luận tự động (hỗ trợ cả khi mở file trực tiếp trên máy).
+        </div>
+
+        <p class="muted small-text" style="margin-top:12px;">
+          Hệ thống đã tích hợp sẵn AI Gemini để chấm tự luận tự động (hỗ trợ cả khi mở file trực tiếp trên máy <code>file:///</code>, Live Server hoặc GitHub Pages). Nếu gặp quá tải vào giờ cao điểm, bạn có thể dùng nút <strong>📋 Gemini Web / ChatGPT Web</strong> (Copy Prompt) bên cạnh.
         </p>
 
-        <div class="form-group">
-          <label for="aiProviderSelect">Nhà cung cấp AI:</label>
-          <select id="aiProviderSelect" class="select-input full-width">
-            <option value="gemini">Google Gemini (Khuyên dùng - có gói miễn phí)</option>
-            <option value="openai">OpenAI ChatGPT</option>
-          </select>
+        <div class="ai-fallback-note small-text">
+          ✨ <strong>Cách dùng:</strong> Nhập bài làm tự luận rồi bấm <strong>✨ Chấm bằng AI</strong> để nhận điểm đề xuất và nhận xét chi tiết ngay lập tức (tự động fallback giữa <code>gemini-2.5-flash</code> và <code>gemini-2.0-flash</code>).
         </div>
-
-        <div class="form-group">
-          <label for="aiModelSelect">Model sử dụng:</label>
-          <select id="aiModelSelect" class="select-input full-width"></select>
-        </div>
-
-        <div class="form-group">
-          <label for="aiApiKeyInput">API Key:</label>
-          <div class="input-with-btn">
-            <input type="password" id="aiApiKeyInput" class="text-input" placeholder="Nhập API Key của bạn..." autocomplete="off" />
-            <button type="button" id="toggleKeyVisBtn" class="btn btn-outline btn-sm">👁️</button>
-          </div>
-        </div>
-
-        <div id="aiModalMsg" class="modal-msg hidden"></div>
       </div>
       <div class="modal-footer">
-        <button id="clearAiKeyBtn" class="btn btn-danger-outline btn-sm">Xóa Key</button>
+        <span class="muted small-text">Không cần tự nhập API Key</span>
         <div class="modal-footer-right">
-          <button id="cancelAiModalBtn" class="btn btn-outline">Đóng</button>
-          <button id="saveAiKeyBtn" class="btn btn-primary">💾 Lưu cấu hình</button>
+          <button id="cancelAiModalBtn" class="btn btn-primary">Đã hiểu</button>
         </div>
       </div>
     </div>

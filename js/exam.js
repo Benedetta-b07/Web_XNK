@@ -190,7 +190,9 @@ window.ExamModule = (function () {
 
           <div class="essay-actions">
             <button type="button" class="btn btn-primary btn-sm exam-kw-btn" data-idx="${idx}">🎯 Chấm theo từ khóa</button>
-            <button type="button" class="btn btn-ai btn-sm exam-ai-btn" data-idx="${idx}">🤖 Chấm bằng AI</button>
+            <button type="button" class="btn btn-ai btn-sm exam-ai-btn" data-idx="${idx}" title="Chấm trực tiếp bằng Gemini AI tích hợp sẵn">✨ Chấm bằng AI</button>
+            <button type="button" class="btn btn-copy-ai btn-sm exam-copy-btn" data-idx="${idx}" data-target="gemini" title="Copy đề + đáp án mẫu + bài làm và mở Gemini Web">📋 Gemini Web</button>
+            <button type="button" class="btn btn-copy-ai btn-sm exam-copy-btn" data-idx="${idx}" data-target="chatgpt" title="Copy đề + đáp án mẫu + bài làm và mở ChatGPT Web">📋 ChatGPT Web</button>
             <button type="button" class="btn btn-outline btn-sm exam-sample-btn" data-idx="${idx}">📖 Xem đáp án mẫu</button>
           </div>
 
@@ -220,38 +222,64 @@ window.ExamModule = (function () {
         const idx = Number(btn.getAttribute("data-idx"));
         const item = currentExam.essays[idx];
         const userAns = document.getElementById(`exam-essay-input-${idx}`)?.value || "";
-        if (!userAns.trim()) {
-          window.AppUtils.showToast("Vui lòng nhập bài làm trước khi chấm bằng AI!");
-          return;
-        }
-        if (!window.AIGrader.hasKey()) {
-          window.AppUtils.showToast("Chưa nhập API Key AI. Đang mở bảng cài đặt...");
-          window.AppUtils.openAiModal();
+        if (!userAns.trim() || userAns.trim().length < 5) {
+          window.AppUtils.showToast("Vui lòng nhập bài làm đầy đủ (ít nhất 5 ký tự) trước khi chấm bằng AI!");
           return;
         }
 
         const outEl = document.getElementById(`exam-essay-ai-${idx}`);
         btn.disabled = true;
         const oldText = btn.textContent;
-        btn.textContent = "⏳ AI đang chấm...";
-        outEl.innerHTML = `<div class="grade-result muted">⏳ Đang chấm điểm bằng AI...</div>`;
+        btn.textContent = "⏳ Đang chấm bài bằng AI...";
+        outEl.innerHTML = `<div class="grade-result muted">⏳ Đang gửi bài làm tới Gemini AI để chấm điểm (thang ${item.maxScore.toFixed(1)}đ)...</div>`;
 
         try {
           const aiRes = await window.AIGrader.gradeEssay({
             question: item.data.question,
+            type: item.data.type,
+            maxScore: item.maxScore,
             sampleAnswer: item.data.sampleAnswer,
-            userAnswer: userAns,
-            maxScore: item.maxScore
+            keywords: item.data.keywords,
+            userAnswer: userAns
           });
           outEl.innerHTML = window.EssayModule.renderAIGradeHTML(aiRes, item.maxScore);
-          currentExam.essayScores[idx] = { score: aiRes.score, method: "AI" };
-          if (currentExam.submitted) renderExamSummary();
+          if (typeof aiRes.score === "number") {
+            currentExam.essayScores[idx] = { score: aiRes.score, method: "Gemini AI" };
+            if (currentExam.submitted) renderExamSummary();
+          }
         } catch (err) {
-          outEl.innerHTML = `<div class="grade-result" style="border-color:var(--danger);color:var(--danger);">❌ Lỗi chấm AI: ${escapeHtml(err.message)}</div>`;
+          outEl.innerHTML = `<div class="grade-result" style="border-color:var(--danger);color:var(--danger);">❌ ${escapeHtml(err.message)}</div>`;
         } finally {
           btn.disabled = false;
           btn.textContent = oldText;
         }
+      });
+    });
+
+    // Bind Copy Prompt -> Gemini / ChatGPT Web
+    part2El.querySelectorAll(".exam-copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const idx = Number(btn.getAttribute("data-idx"));
+        const target = btn.getAttribute("data-target");
+        const item = currentExam.essays[idx];
+        const userAns = document.getElementById(`exam-essay-input-${idx}`)?.value || "";
+        if (!userAns.trim()) {
+          window.AppUtils.showToast("Vui lòng nhập bài làm trước khi copy prompt!");
+          return;
+        }
+        const res = await window.AIGrader.copyPromptAndOpen({
+          question: item.data.question,
+          type: item.data.type,
+          maxScore: item.maxScore,
+          sampleAnswer: item.data.sampleAnswer,
+          keywords: item.data.keywords,
+          userAnswer: userAns
+        }, target);
+        window.AppUtils.showToast(
+          res.copied
+            ? `✅ Đã copy prompt! Hãy dán (Ctrl+V) vào ${res.targetName}.`
+            : `Đã mở ${res.targetName} (trình duyệt chặn tự động copy).`
+        );
       });
     });
 

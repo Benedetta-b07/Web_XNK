@@ -73,18 +73,25 @@ window.EssayModule = (function () {
     `;
   }
 
+  function formatMarkdownText(raw) {
+    return escapeHtml(raw || "")
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\n/g, "<br/>");
+  }
+
   function renderAIGradeHTML(aiRes, maxScore) {
-    const cfg = window.AIGrader.getConfig();
-    const providerLabel = cfg.provider === "openai" ? `OpenAI (${cfg.model})` : `Gemini (${cfg.model})`;
+    const modelLabel = aiRes.model || "Gemini";
+    const scoreBadge = typeof aiRes.score === "number"
+      ? `<span style="color:var(--purple);font-size:1.1rem;">${aiRes.score.toFixed(2)} / ${maxScore.toFixed(2)} điểm</span>`
+      : `<span style="color:var(--purple);font-size:0.95rem;">Thang ${maxScore.toFixed(2)} điểm</span>`;
+
     return `
-      <div class="ai-feedback-box">
+      <div class="ai-feedback-box" style="white-space:normal;">
         <div class="grade-score-line">
-          <span>🤖 Nhận xét &amp; Chấm điểm từ ${escapeHtml(providerLabel)}:</span>
-          <span style="color:var(--purple);font-size:1.1rem;">${aiRes.score.toFixed(2)} / ${maxScore.toFixed(2)} điểm</span>
+          <span>✨ Nhận xét &amp; Chấm điểm từ AI (${escapeHtml(modelLabel)}):</span>
+          ${scoreBadge}
         </div>
-        <div><strong>✅ Điểm mạnh:</strong> ${escapeHtml(aiRes.strengths)}</div>
-        ${aiRes.missing ? `<div style="margin-top:6px;"><strong>⚠️ Ý còn thiếu / Lỗi sai:</strong> ${escapeHtml(aiRes.missing)}</div>` : ""}
-        ${aiRes.suggestions ? `<div style="margin-top:6px;"><strong>💡 Gợi ý cải thiện:</strong> ${escapeHtml(aiRes.suggestions)}</div>` : ""}
+        <div style="line-height:1.65;">${formatMarkdownText(aiRes.rawText)}</div>
       </div>
     `;
   }
@@ -132,7 +139,9 @@ window.EssayModule = (function () {
 
           <div class="essay-actions">
             <button type="button" class="btn btn-primary btn-sm kw-grade-btn" data-eid="${e.id}" data-max="${defaultMax}">🎯 Chấm theo từ khóa</button>
-            <button type="button" class="btn btn-ai btn-sm ai-grade-btn" data-eid="${e.id}" data-max="${defaultMax}">🤖 Chấm bằng AI</button>
+            <button type="button" class="btn btn-ai btn-sm ai-grade-btn" data-eid="${e.id}" data-max="${defaultMax}" title="Chấm trực tiếp bằng Gemini AI tích hợp sẵn">✨ Chấm bằng AI</button>
+            <button type="button" class="btn btn-copy-ai btn-sm copy-prompt-btn" data-eid="${e.id}" data-max="${defaultMax}" data-target="gemini" title="Copy đề + đáp án mẫu + bài làm và mở Gemini Web">📋 Gemini Web</button>
+            <button type="button" class="btn btn-copy-ai btn-sm copy-prompt-btn" data-eid="${e.id}" data-max="${defaultMax}" data-target="chatgpt" title="Copy đề + đáp án mẫu + bài làm và mở ChatGPT Web">📋 ChatGPT Web</button>
             <button type="button" class="btn btn-outline btn-sm sample-toggle-btn" data-eid="${e.id}">📖 Xem đáp án mẫu</button>
           </div>
 
@@ -165,36 +174,60 @@ window.EssayModule = (function () {
         const maxScore = parseFloat(btn.getAttribute("data-max"));
         const essay = filtered.find(item => item.id === eid);
         const userAns = document.getElementById(`essay-input-${eid}`)?.value || "";
-        if (!userAns.trim()) {
-          window.AppUtils.showToast("Vui lòng nhập câu trả lời trước khi nhờ AI chấm!");
-          return;
-        }
-        if (!window.AIGrader.hasKey()) {
-          window.AppUtils.showToast("Chưa nhập API Key AI. Đang mở bảng cài đặt...");
-          window.AppUtils.openAiModal();
+        if (!userAns.trim() || userAns.trim().length < 5) {
+          window.AppUtils.showToast("Vui lòng nhập câu trả lời đầy đủ (ít nhất 5 ký tự) trước khi chấm bằng AI!");
           return;
         }
 
         const outEl = document.getElementById(`essay-ai-res-${eid}`);
         btn.disabled = true;
         const oldText = btn.textContent;
-        btn.textContent = "⏳ AI đang chấm...";
-        outEl.innerHTML = `<div class="grade-result muted">⏳ Đang gửi bài làm tới AI để phân tích và chấm điểm...</div>`;
+        btn.textContent = "⏳ Đang chấm bài bằng AI...";
+        outEl.innerHTML = `<div class="grade-result muted">⏳ Đang gửi bài làm tới Gemini AI để phân tích và chấm điểm...</div>`;
 
         try {
           const aiRes = await window.AIGrader.gradeEssay({
             question: essay.question,
+            type: essay.type,
+            maxScore,
             sampleAnswer: essay.sampleAnswer,
-            userAnswer: userAns,
-            maxScore
+            keywords: essay.keywords,
+            userAnswer: userAns
           });
           outEl.innerHTML = renderAIGradeHTML(aiRes, maxScore);
         } catch (err) {
-          outEl.innerHTML = `<div class="grade-result" style="border-color:var(--danger);color:var(--danger);">❌ Không thể chấm bằng AI: ${escapeHtml(err.message)}</div>`;
+          outEl.innerHTML = `<div class="grade-result" style="border-color:var(--danger);color:var(--danger);">❌ ${escapeHtml(err.message)}</div>`;
         } finally {
           btn.disabled = false;
           btn.textContent = oldText;
         }
+      });
+    });
+
+    listEl.querySelectorAll(".copy-prompt-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const eid = btn.getAttribute("data-eid");
+        const maxScore = parseFloat(btn.getAttribute("data-max"));
+        const target = btn.getAttribute("data-target");
+        const essay = filtered.find(item => item.id === eid);
+        const userAns = document.getElementById(`essay-input-${eid}`)?.value || "";
+        if (!userAns.trim()) {
+          window.AppUtils.showToast("Vui lòng nhập câu trả lời trước khi copy prompt!");
+          return;
+        }
+        const res = await window.AIGrader.copyPromptAndOpen({
+          question: essay.question,
+          type: essay.type,
+          maxScore,
+          sampleAnswer: essay.sampleAnswer,
+          keywords: essay.keywords,
+          userAnswer: userAns
+        }, target);
+        window.AppUtils.showToast(
+          res.copied
+            ? `✅ Đã copy prompt! Hãy dán (Ctrl+V) vào ${res.targetName}.`
+            : `Đã mở ${res.targetName} (trình duyệt chặn tự động copy).`
+        );
       });
     });
 

@@ -137,40 +137,32 @@ window.AppUtils = (function () {
     }
   }
 
-  // ==================== AI SETTINGS MODAL ====================
+  // ==================== AI STATUS MODAL (GEMINI TÍCH HỢP SẴN) ====================
   function updateAiStatusDot() {
     const dot = document.getElementById("aiStatusDot");
+    const label = document.getElementById("aiHeaderLabel");
+    const configured = window.AIGrader.isConfigured();
     if (dot) {
-      dot.classList.toggle("connected", window.AIGrader.hasKey());
+      dot.classList.toggle("connected", configured);
     }
-  }
-
-  function populateModelOptions(provider, selectedModel) {
-    const modelSel = document.getElementById("aiModelSelect");
-    if (!modelSel) return;
-    const models = window.AIGrader.MODELS[provider] || window.AIGrader.MODELS.gemini;
-    modelSel.innerHTML = models
-      .map(m => `<option value="${m.value}">${m.label}</option>`)
-      .join("");
-    if (selectedModel && models.some(m => m.value === selectedModel)) {
-      modelSel.value = selectedModel;
+    if (label) {
+      label.textContent = configured ? "🤖 AI Chấm bài: Sẵn sàng" : "🤖 AI Chấm bài: Chưa gắn Key";
     }
   }
 
   function openAiModal() {
     const modal = document.getElementById("aiModal");
-    const cfg = window.AIGrader.getConfig();
-    const provSel = document.getElementById("aiProviderSelect");
-    const keyInput = document.getElementById("aiApiKeyInput");
-    const msgEl = document.getElementById("aiModalMsg");
+    const statusBox = document.getElementById("aiStatusBox");
+    const configured = window.AIGrader.isConfigured();
 
-    if (provSel) provSel.value = cfg.provider;
-    populateModelOptions(cfg.provider, cfg.model);
-    if (keyInput) {
-      keyInput.value = cfg.apiKey;
-      keyInput.type = "password";
+    if (statusBox) {
+      statusBox.className = `ai-status-banner ${configured ? "ok" : "warn"}`;
+      statusBox.textContent = configured
+        ? "✅ Hệ thống đã tích hợp sẵn AI Gemini để chấm tự luận tự động (hỗ trợ cả khi mở file trực tiếp trên máy). Nếu gặp quá tải vào giờ cao điểm, bạn có thể dùng nút Copy Prompt bên cạnh."
+        : "⚠️ Chủ dự án chưa dán 4 mảnh mã hóa Gemini API Key vào js/ai-grader.js. Bạn vẫn có thể dùng Chấm theo từ khóa (Offline) hoặc nút 📋 Gemini Web / ChatGPT Web ngay bên cạnh!";
     }
-    if (msgEl) msgEl.classList.add("hidden");
+
+    updateAiStatusDot();
     modal?.classList.remove("hidden");
   }
 
@@ -187,42 +179,6 @@ window.AppUtils = (function () {
 
     document.getElementById("aiModal")?.addEventListener("click", e => {
       if (e.target.id === "aiModal") closeAiModal();
-    });
-
-    document.getElementById("aiProviderSelect")?.addEventListener("change", e => {
-      populateModelOptions(e.target.value);
-    });
-
-    document.getElementById("toggleKeyVisBtn")?.addEventListener("click", () => {
-      const inp = document.getElementById("aiApiKeyInput");
-      if (inp) inp.type = inp.type === "password" ? "text" : "password";
-    });
-
-    document.getElementById("saveAiKeyBtn")?.addEventListener("click", () => {
-      const provider = document.getElementById("aiProviderSelect").value;
-      const model = document.getElementById("aiModelSelect").value;
-      const apiKey = document.getElementById("aiApiKeyInput").value.trim();
-      const msgEl = document.getElementById("aiModalMsg");
-
-      window.AIGrader.saveConfig({ provider, model, apiKey });
-      updateAiStatusDot();
-
-      if (msgEl) {
-        msgEl.className = "modal-msg ok";
-        msgEl.textContent = apiKey
-          ? "✅ Đã lưu cấu hình AI vào trình duyệt!"
-          : "ℹ️ Đã lưu nhà cung cấp (chưa có API Key).";
-      }
-      showToast("Đã lưu cài đặt AI!");
-      setTimeout(closeAiModal, 650);
-    });
-
-    document.getElementById("clearAiKeyBtn")?.addEventListener("click", () => {
-      window.AIGrader.clearKey();
-      const inp = document.getElementById("aiApiKeyInput");
-      if (inp) inp.value = "";
-      updateAiStatusDot();
-      showToast("Đã xóa API Key khỏi trình duyệt.");
     });
   }
 
