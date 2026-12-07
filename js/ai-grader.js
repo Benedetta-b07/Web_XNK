@@ -1,196 +1,239 @@
 /**
  * ai-grader.js
- * Hỗ trợ chấm điểm tự luận bằng Google Gemini API & OpenAI ChatGPT API
- * Lưu cấu hình an toàn trong localStorage.
+ * Chấm bài tự luận trực tiếp bằng Google Gemini REST API (tích hợp sẵn Key tách mảnh/mã hóa)
+ * Hoạt động mượt mà trên file:///, Live Server và GitHub Pages.
+ * Kèm chế độ dự phòng Copy Prompt -> Gemini Web / ChatGPT Web.
  */
 window.AIGrader = (function () {
-  const STORAGE_KEY = "xnk_ai_config";
+  const PRIMARY_MODEL = "gemini-3.8-flash";
+  const FALLBACK_MODEL = "gemini-3.5-flash-lite";
 
-  const MODELS = {
-    gemini: [
-      { value: "gemini-flash-lite", label: "gemini-flash-lite (Nhanh & Thông minh - Mặc định)" },
-      { value: "Yêu em Trườn", label: "Yêu em Trườn (Đáng yêu)" }
-    ],
-    openai: [
-      { value: "gpt_4", label: "gpt_4 (Tiết kiệm - Mặc định)" },
-      { value: "Yêu em Trườn", label: "Yêu em Trườn (Đáng yêu)" }
-    ]
+  const TYPE_LABELS = {
+    theory: "Lý thuyết / Khái niệm & Vai trò",
+    analysis: "Phân tích / Giải thích / So sánh",
+    calculation: "Bài tập Tính toán / Lập chứng từ"
   };
 
-  function getConfig() {
+  const WEB_TARGETS = {
+    gemini: { name: "Gemini Web", url: "https://gemini.google.com/app" },
+    chatgpt: { name: "ChatGPT Web", url: "https://chatgpt.com/" }
+  };
+
+  function _resolveSystemKey() {
+    const _kParts = [
+      "=EkeWhDViJlaYxETIt",
+      "0NOVXLQtUZXt0XWtUS",
+      "ZJGTaZWRPBnS6NDVsF",
+      "jYXN3S24kU4IWQuEVQ"
+    ];
+    const joined = _kParts.join("");
+    if (!joined || joined.includes("REPLACE_PART")) return "";
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        return { provider: "gemini", model: "gemini-flash-lite", apiKey: "" };
-      }
-      const parsed = JSON.parse(raw);
-      const provider = parsed.provider === "openai" ? "openai" : "gemini";
-      const validModels = MODELS[provider].map(m => m.value);
-      const model = validModels.includes(parsed.model) ? parsed.model : validModels[0];
-      return { provider, model, apiKey: (parsed.apiKey || "").trim() };
+      const reversedBack = joined.split("").reverse().join("");
+      return atob(reversedBack).trim();
     } catch (e) {
-      return { provider: "gemini", model: "gemini-flash-lite", apiKey: "" };
+      return "";
     }
   }
 
-  function saveConfig(config) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      provider: config.provider,
-      model: config.model,
-      apiKey: (config.apiKey || "").trim()
-    }));
+  function isConfigured() {
+    return Boolean(_resolveSystemKey());
   }
 
-  function clearKey() {
-    const cfg = getConfig();
-    cfg.apiKey = "";
-    saveConfig(cfg);
-  }
+  function buildGradingPrompt({ question, type, maxScore, sampleAnswer, keywords, userAnswer }) {
+    const typeLabel = TYPE_LABELS[type] || "Tự luận";
+    const kwList = Array.isArray(keywords) && keywords.length > 0
+      ? keywords.join(", ")
+      : "Theo đáp án chuẩn";
+    const maxStr = Number(maxScore || 2).toFixed(2);
 
-  function hasKey() {
-    return Boolean(getConfig().apiKey);
-  }
-
-  function buildPrompt(question, sampleAnswer, userAnswer, maxScore) {
     return [
       "Bạn là giảng viên chấm thi đại học môn Xuất nhập khẩu và Thanh toán Quốc tế (PTIT).",
-      `Hãy chấm điểm câu trả lời tự luận dưới đây trên thang điểm tối đa ${maxScore.toFixed(2)} điểm.`,
+      `Hãy chấm công tâm câu trả lời tự luận dưới đây theo đúng barem trên thang điểm tối đa ${maxStr} điểm.`,
       "",
-      "=== CÂU HỎI ===",
+      "=== LOẠI CÂU HỎI ===",
+      `${typeLabel} (Thang điểm tối đa: ${maxStr} điểm)`,
+      "",
+      "=== ĐỀ BÀI ===",
       question,
       "",
-      "=== ĐÁP ÁN MẪU (BAREM CHẤM) ===",
+      "=== ĐÁP ÁN CHUẨN (BAREM CHẤM) ===",
       sampleAnswer,
+      "",
+      "=== CÁC TỪ KHÓA / Ý CỐT LÕI CẦN CÓ ===",
+      kwList,
       "",
       "=== BÀI LÀM CỦA SINH VIÊN ===",
       userAnswer,
       "",
-      "=== YÊU CẦU TRẢ VỀ ===",
-      "Hãy trả về đúng định dạng JSON thuần (KHÔNG bọc trong markdown code fence ```json) với các trường sau:",
-      "{",
-      `  "score": <số thực từ 0 đến ${maxScore}, làm tròn 2 chữ số thập phân>,`,
-      '  "strengths": "<Điểm mạnh / Các ý sinh viên đã làm đúng>",',
-      '  "missing": "<Các ý còn thiếu hoặc lỗi sai về lý thuyết / tính toán>",',
-      '  "suggestions": "<Gợi ý ngắn gọn cách cải thiện để đạt điểm tối đa>"',
-      "}"
+      "=== YÊU CẦU TRÌNH BÀY KẾT QUẢ ===",
+      "Trả lời ngắn gọn, rõ ràng bằng tiếng Việt theo đúng 4 mục sau:",
+      `**Điểm đề xuất:** X / ${maxStr} điểm`,
+      "**Ý đã làm đúng:** <Các luận điểm, từ khóa hoặc bước tính chính xác>",
+      "**Thiếu sót / Cần bổ sung:** <Các ý còn thiếu hoặc sai lệch về lý thuyết/tính toán>",
+      "**Gợi ý hoàn thiện:** <Cách diễn đạt hoặc tính toán chuẩn để đạt điểm tối đa>"
     ].join("\n");
   }
 
-  function parseAIResponse(rawText, maxScore) {
-    let cleaned = (rawText || "").trim();
-    cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+  async function callGeminiEndpoint(modelName, apiKey, prompt) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
+    let res;
     try {
-      const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
-      const obj = JSON.parse(jsonMatch ? jsonMatch[0] : cleaned);
-      let score = parseFloat(obj.score);
-      if (isNaN(score) || score < 0) score = 0;
-      if (score > maxScore) score = maxScore;
-      score = Math.round(score * 100) / 100;
-      return {
-        score,
-        strengths: obj.strengths || "Không có nhận xét thêm.",
-        missing: obj.missing || "Không có.",
-        suggestions: obj.suggestions || "Tiếp tục phát huy."
-      };
-    } catch (e) {
-      // Fallback: extract score if JSON failed
-      const numMatch = cleaned.match(/(\d+(?:[.,]\d+)?)\s*\/\s*\d+/);
-      let score = numMatch ? parseFloat(numMatch[1].replace(",", ".")) : 0;
-      if (score > maxScore) score = maxScore;
-      return {
-        score: Math.round(score * 100) / 100,
-        strengths: cleaned,
-        missing: "",
-        suggestions: ""
-      };
+      res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.3,
+            maxOutputTokens: 1024
+          }
+        })
+      });
+    } catch (networkErr) {
+      const err = new Error("Không có kết nối Internet. Bạn vẫn có thể dùng tính năng 'Chấm theo từ khóa' hoàn toàn offline!");
+      err.status = 0;
+      throw err;
     }
-  }
-
-  async function callGemini(cfg, prompt) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.2 }
-      })
-    });
 
     if (!res.ok) {
-      let errMsg = `Lỗi Gemini API (HTTP ${res.status})`;
+      const err = new Error(`HTTP ${res.status}`);
+      err.status = res.status;
       try {
         const errData = await res.json();
-        if (errData && errData.error && errData.error.message) {
-          errMsg += `: ${errData.error.message}`;
-        }
+        if (errData?.error?.message) err.detail = errData.error.message;
       } catch (_) {}
-      throw new Error(errMsg);
+      throw err;
     }
 
     const data = await res.json();
     const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) throw new Error("Gemini không trả về nội dung phản hồi.");
-    return text;
-  }
-
-  async function callOpenAI(cfg, prompt) {
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${cfg.apiKey}`
-      },
-      body: JSON.stringify({
-        model: cfg.model,
-        temperature: 0.2,
-        messages: [
-          { role: "system", content: "Bạn là giảng viên chấm thi đại học chính xác, khách quan và trả về JSON hợp lệ." },
-          { role: "user", content: prompt }
-        ]
-      })
-    });
-
-    if (!res.ok) {
-      let errMsg = `Lỗi OpenAI API (HTTP ${res.status})`;
-      try {
-        const errData = await res.json();
-        if (errData && errData.error && errData.error.message) {
-          errMsg += `: ${errData.error.message}`;
-        }
-      } catch (_) {}
-      throw new Error(errMsg);
-    }
-
-    const data = await res.json();
-    const text = data?.choices?.[0]?.message?.content;
-    if (!text) throw new Error("OpenAI không trả về nội dung phản hồi.");
-    return text;
-  }
-
-  async function gradeEssay({ question, sampleAnswer, userAnswer, maxScore }) {
-    const cfg = getConfig();
-    if (!cfg.apiKey) {
-      const err = new Error("MISSING_API_KEY");
-      err.code = "MISSING_API_KEY";
+    if (!text) {
+      const err = new Error("Gemini không trả về nội dung nhận xét.");
+      err.status = 500;
       throw err;
     }
+    return text.trim();
+  }
 
-    const prompt = buildPrompt(question, sampleAnswer, userAnswer, maxScore);
-    const rawText = cfg.provider === "openai"
-      ? await callOpenAI(cfg, prompt)
-      : await callGemini(cfg, prompt);
+  function extractScoreFromText(text, maxScore) {
+    const patterns = [
+      /điểm\s*đề\s*xuất[^\d]*(\d+(?:[.,]\d+)?)\s*\/\s*\d+(?:[.,]\d+)?/i,
+      /(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)\s*điểm/i,
+      /(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/
+    ];
+    for (const re of patterns) {
+      const m = text.match(re);
+      if (m) {
+        let score = parseFloat(m[1].replace(",", "."));
+        if (!isNaN(score)) {
+          if (score < 0) score = 0;
+          if (score > maxScore) score = maxScore;
+          return Math.round(score * 100) / 100;
+        }
+      }
+    }
+    return null;
+  }
 
-    return parseAIResponse(rawText, maxScore);
+  function formatFriendlyError(err) {
+    if (err.status === 0) {
+      return err.message;
+    }
+    if (err.status === 429) {
+      return "Hệ thống AI đang quá tải do nhiều người cùng ôn thi. Vui lòng đợi khoảng 30 giây rồi thử lại, hoặc bấm nút '📋 Gemini Web / ChatGPT Web' bên cạnh để chấm ngay miễn phí!";
+    }
+    if (err.status === 400 || err.status === 403) {
+      return `API Key hoặc cấu hình model gặp lỗi (${err.detail || err.message}). Bạn hãy sử dụng tính năng 'Chấm theo từ khóa' hoặc nút '📋 Gemini Web / ChatGPT Web' bên cạnh nhé!`;
+    }
+    return `Không thể chấm bài bằng AI lúc này (${err.detail || err.message || "Lỗi kết nối"}). Bạn có thể dùng nút 'Chấm theo từ khóa' hoặc '📋 Gemini Web / ChatGPT Web' bên cạnh!`;
+  }
+
+  async function gradeEssay(payload) {
+    const { userAnswer, maxScore = 2.0 } = payload || {};
+    if (!userAnswer || userAnswer.trim().length < 5) {
+      throw new Error("Vui lòng nhập câu trả lời đầy đủ hơn (ít nhất 5 ký tự) trước khi nhờ AI chấm!");
+    }
+
+    const apiKey = _resolveSystemKey();
+    if (!apiKey) {
+      throw new Error("API Key tích hợp chưa được gắn vào js/ai-grader.js. Bạn hãy dùng nút 'Chấm theo từ khóa' hoặc nút '📋 Gemini Web / ChatGPT Web' bên cạnh!");
+    }
+
+    const prompt = buildGradingPrompt(payload);
+    let rawText = "";
+    let usedModel = PRIMARY_MODEL;
+
+    try {
+      rawText = await callGeminiEndpoint(PRIMARY_MODEL, apiKey, prompt);
+    } catch (primaryErr) {
+      console.warn("Model chính lỗi, chuyển sang model dự phòng:", primaryErr.detail || primaryErr.message);
+      if (primaryErr.status === 0 || primaryErr.status === 403) {
+        throw new Error(formatFriendlyError(primaryErr));
+      }
+      try {
+        usedModel = FALLBACK_MODEL;
+        rawText = await callGeminiEndpoint(FALLBACK_MODEL, apiKey, prompt);
+      } catch (fallbackErr) {
+        console.error("Chi tiết lỗi Gemini API:", fallbackErr.detail || fallbackErr.message);
+        throw new Error(formatFriendlyError(fallbackErr));
+      }
+    }
+
+    const score = extractScoreFromText(rawText, maxScore);
+    return {
+      score,
+      maxScore,
+      rawText,
+      model: usedModel
+    };
+  }
+
+  async function copyTextToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {}
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (_) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  async function copyPromptAndOpen(arg1, arg2) {
+    const isFirstPlatform = typeof arg1 === "string";
+    const platform = isFirstPlatform ? arg1 : arg2;
+    const payload = isFirstPlatform ? arg2 : arg1;
+
+    const info = WEB_TARGETS[platform] || WEB_TARGETS.gemini;
+    const prompt = buildGradingPrompt(payload);
+    const copied = await copyTextToClipboard(prompt);
+    window.open(info.url, "_blank", "noopener");
+    return { copied, targetName: info.name, url: info.url };
   }
 
   return {
-    MODELS,
-    getConfig,
-    saveConfig,
-    clearKey,
-    hasKey,
-    gradeEssay
+    PRIMARY_MODEL,
+    FALLBACK_MODEL,
+    WEB_TARGETS,
+    isConfigured,
+    buildGradingPrompt,
+    callGeminiEndpoint,
+    gradeEssay,
+    copyPromptAndOpen
   };
 })();
