@@ -198,6 +198,32 @@ window.QuizModule = (function () {
   // ==================== SỔ TAY CÂU SAI ====================
   const masteredInSession = new Set();
 
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function createShuffledWrongList(wrongQuestions) {
+    return shuffleArray(wrongQuestions).map(q => {
+      const indexedOptions = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      const shuffledOptions = shuffleArray(indexedOptions);
+      const newCorrectIndex = shuffledOptions.findIndex(o => o.isCorrect);
+
+      return {
+        ...q,
+        options: shuffledOptions.map(o => o.text),
+        correctIndex: newCorrectIndex
+      };
+    });
+  }
+
   function updateClearCorrectButton() {
     const btn = document.getElementById("clearCorrectWrongBtn");
     if (!btn) return;
@@ -206,13 +232,20 @@ window.QuizModule = (function () {
     btn.disabled = count === 0;
   }
 
+  function updateShuffleWrongButton(totalCount) {
+    const btn = document.getElementById("shuffleWrongBtn");
+    if (!btn) return;
+    const c = typeof totalCount === "number" ? totalCount : getWrongIds().length;
+    btn.disabled = c === 0;
+  }
+
   function clearMasteredWrong() {
     if (masteredInSession.size === 0) return;
     const removedCount = masteredInSession.size;
     const remaining = getWrongIds().filter(id => !masteredInSession.has(id));
     saveWrongIds(remaining);
     masteredInSession.clear();
-    renderWrongBook();
+    renderWrongBook(false);
     window.AppUtils?.showToast(`Đã xóa ${removedCount} câu đã làm đúng khỏi Sổ tay câu sai!`);
   }
 
@@ -221,11 +254,14 @@ window.QuizModule = (function () {
     masteredInSession.delete(qid);
     updateClearCorrectButton();
 
-    if (getWrongIds().length === 0) {
-      renderWrongBook();
+    const remainingCount = getWrongIds().length;
+    updateShuffleWrongButton(remainingCount);
+
+    if (remainingCount === 0) {
+      renderWrongBook(false);
     } else {
       document.getElementById(`wrong-card-${qid}`)?.remove();
-      // Cập nhật lại số thứ tự hiển thị của các card còn lại
+      // Cập nhật lại số thứ tự hiển thị của các card còn lại (không xáo trộn lại)
       const listEl = document.getElementById("wrongList");
       listEl?.querySelectorAll(".card .q-title").forEach((titleEl, i) => {
         titleEl.textContent = titleEl.textContent.replace(/^Câu sai #\d+:/, `Câu sai #${i + 1}:`);
@@ -237,7 +273,7 @@ window.QuizModule = (function () {
     }
   }
 
-  function renderWrongBook() {
+  function renderWrongBook(shouldShuffle = false) {
     const listEl = document.getElementById("wrongList");
     if (!listEl) return;
 
@@ -246,6 +282,7 @@ window.QuizModule = (function () {
 
     const wrongIds = getWrongIds();
     updateWrongBadge(wrongIds.length);
+    updateShuffleWrongButton(wrongIds.length);
 
     if (wrongIds.length === 0) {
       listEl.innerHTML = `
@@ -259,11 +296,15 @@ window.QuizModule = (function () {
     }
 
     const allMcqs = window.AppUtils.getAllMcqs();
-    const wrongQuestions = wrongIds
+    const baseWrongQuestions = wrongIds
       .map(id => allMcqs.find(q => q.id === id))
       .filter(Boolean);
 
-    listEl.innerHTML = wrongQuestions.map((q, idx) => {
+    const displayQuestions = shouldShuffle
+      ? createShuffledWrongList(baseWrongQuestions)
+      : baseWrongQuestions;
+
+    listEl.innerHTML = displayQuestions.map((q, idx) => {
       const optionsHtml = q.options.map((opt, optIdx) => `
         <button type="button" class="option-btn wrong-opt-btn" data-qid="${q.id}" data-opt="${optIdx}">
           <span class="opt-letter">${LETTERS[optIdx]}.</span>
@@ -291,7 +332,7 @@ window.QuizModule = (function () {
       btn.addEventListener("click", () => {
         const qid = btn.getAttribute("data-qid");
         const optIdx = Number(btn.getAttribute("data-opt"));
-        const q = wrongQuestions.find(item => item.id === qid);
+        const q = displayQuestions.find(item => item.id === qid);
         if (!q) return;
 
         const card = document.getElementById(`wrong-card-${qid}`);
@@ -345,6 +386,11 @@ window.QuizModule = (function () {
       loadChapter(currentChapterId);
     });
     document.getElementById("quizSubmitBtn")?.addEventListener("click", submitQuiz);
+    document.getElementById("shuffleWrongBtn")?.addEventListener("click", () => {
+      if (getWrongIds().length === 0) return;
+      renderWrongBook(true);
+      window.AppUtils?.showToast("Đã làm mới và trộn thứ tự câu hỏi & đáp án!");
+    });
     document.getElementById("clearCorrectWrongBtn")?.addEventListener("click", clearMasteredWrong);
     document.getElementById("clearAllWrongBtn")?.addEventListener("click", () => {
       if (getWrongIds().length === 0) return;
@@ -355,6 +401,7 @@ window.QuizModule = (function () {
 
     updateWrongBadge();
     updateClearCorrectButton();
+    updateShuffleWrongButton();
     loadChapter(1);
   }
 

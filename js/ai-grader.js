@@ -49,7 +49,8 @@ window.AIGrader = (function () {
 
     return [
       "Bạn là giảng viên chấm thi đại học môn Xuất nhập khẩu và Thanh toán Quốc tế (PTIT).",
-      `Hãy chấm công tâm câu trả lời tự luận dưới đây theo đúng barem trên thang điểm tối đa ${maxStr} điểm.`,
+      `Hãy chấm công tâm, chi tiết và chuyên sâu câu trả lời tự luận dưới đây theo đúng barem trên thang điểm tối đa ${maxStr} điểm.`,
+      "Hãy đối chiếu từng vế của đề bài với Đáp án chuẩn và danh sách Từ khóa cốt lõi để giải thích rõ ràng lý do cộng điểm và trừ điểm.",
       "",
       "=== LOẠI CÂU HỎI ===",
       `${typeLabel} (Thang điểm tối đa: ${maxStr} điểm)`,
@@ -67,16 +68,31 @@ window.AIGrader = (function () {
       userAnswer,
       "",
       "=== YÊU CẦU TRÌNH BÀY KẾT QUẢ ===",
-      "Trả lời ngắn gọn, rõ ràng bằng tiếng Việt theo đúng 4 mục sau:",
+      "Trình bày đầy đủ, mạch lạc bằng tiếng Việt theo đúng 4 mục sau:",
       `**Điểm đề xuất:** X / ${maxStr} điểm`,
-      "**Ý đã làm đúng:** <Các luận điểm, từ khóa hoặc bước tính chính xác>",
-      "**Thiếu sót / Cần bổ sung:** <Các ý còn thiếu hoặc sai lệch về lý thuyết/tính toán>",
-      "**Gợi ý hoàn thiện:** <Cách diễn đạt hoặc tính toán chuẩn để đạt điểm tối đa>"
+      "",
+      "**1. Ý đã làm đúng:**",
+      "- Liệt kê cụ thể từng luận điểm, khái niệm, điều khoản hoặc bước tính sinh viên đã nêu đúng (kèm mức điểm ước tính cho từng ý, ví dụ: +0.5đ).",
+      "",
+      "**2. Thiếu sót & Lỗi sai cần khắc phục:**",
+      "- Chỉ rõ từng ý trong Đáp án chuẩn hoặc Từ khóa cốt lõi mà sinh viên bỏ sót, diễn đạt sai thuật ngữ pháp lý/nghiệp vụ hoặc tính toán nhầm (nêu rõ bị trừ bao nhiêu điểm ở mỗi thiếu sót, ví dụ: -0.25đ).",
+      "",
+      "**3. Gợi ý hoàn thiện đạt điểm tối đa:**",
+      "- Viết lại đoạn bổ sung hoặc khung trả lời chuẩn thuật ngữ chuyên ngành ngắn gọn, dễ nhớ để sinh viên dễ học thuộc khi đi thi."
     ].join("\n");
   }
 
-  async function callGeminiEndpoint(modelName, apiKey, prompt) {
+  async function callGeminiEndpoint(modelName, apiKey, prompt, useThinkingConfig = true) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const generationConfig = {
+      temperature: 0.35,
+      maxOutputTokens: 8192
+    };
+
+    if (useThinkingConfig) {
+      generationConfig.thinkingConfig = { thinkingBudget: 1024 };
+    }
 
     let res;
     try {
@@ -85,10 +101,7 @@ window.AIGrader = (function () {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.3,
-            maxOutputTokens: 1024
-          }
+          generationConfig
         })
       });
     } catch (networkErr) {
@@ -98,23 +111,83 @@ window.AIGrader = (function () {
     }
 
     if (!res.ok) {
-      const err = new Error(`HTTP ${res.status}`);
-      err.status = res.status;
+      let detail = "";
       try {
         const errData = await res.json();
-        if (errData?.error?.message) err.detail = errData.error.message;
+        detail = errData?.error?.message || "";
       } catch (_) {}
+
+      // Tự động gọi lại không kèm thinkingConfig nếu model dự phòng không hỗ trợ tham số này
+      if (res.status === 400 && useThinkingConfig && /thinking/i.test(detail)) {
+        return callGeminiEndpoint(modelName, apiKey, prompt, false);
+      }
+
+      const err = new Error(`HTTP ${res.status}`);
+      err.status = res.status;
+      if (detail) err.detail = detail;
       throw err;
     }
 
     const data = await res.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    const candidate = data?.candidates?.[0];
+    const parts = candidate?.content?.parts || [];
+    const text = parts
+      .filter(p => !p.thought && typeof p.text === "string")
+      .map(p => p.text)
+      .join("")
+      .trim();
+
+    console.info("[AIGrader]", {
+      model: modelName,
+      finishReason: candidate?.finishReason,
+      usage: data?.usageMetadata
+    });
+
     if (!text) {
       const err = new Error("Gemini không trả về nội dung nhận xét.");
       err.status = 500;
       throw err;
     }
-    return text.trim();
+
+    return text;
+  }
+
+  function formatFeedbackHtml(rawText) {
+    // Bước 1: Escape ký tự HTML đặc biệt để chống XSS
+    const escaped = String(rawText || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    // Bước 2: Chuyển đổi Markdown cơ bản sang HTML sạch
+    const formatInline = line => line
+      .replace(/^#{1,4}\s+(.+)$/, "<strong>$1</strong>")
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^\*])\*([^\*\n]+?)\*(?!\*)/g, "$1<em>$2</em>");
+
+    const paragraphs = escaped
+      .replace(/\r\n/g, "\n")
+      .split(/\n{2,}/)
+      .map(block => block.trim())
+      .filter(Boolean);
+
+    return paragraphs.map(block => {
+      const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
+      const formattedLines = lines.map(line => {
+        if (/^[-*•]\s+/.test(line)) {
+          const content = formatInline(line.replace(/^[-*•]\s+/, ""));
+          return `<div class="ai-bullet">• ${content}</div>`;
+        }
+        return formatInline(line);
+      });
+
+      const hasBullets = formattedLines.some(l => l.startsWith('<div class="ai-bullet">'));
+      if (hasBullets) {
+        return `<div class="ai-para">${formattedLines.join("")}</div>`;
+      }
+      return `<p class="ai-para">${formattedLines.join("<br/>")}</p>`;
+    }).join("");
   }
 
   function extractScoreFromText(text, maxScore) {
@@ -233,6 +306,7 @@ window.AIGrader = (function () {
     isConfigured,
     buildGradingPrompt,
     callGeminiEndpoint,
+    formatFeedbackHtml,
     gradeEssay,
     copyPromptAndOpen
   };

@@ -73,25 +73,23 @@ window.EssayModule = (function () {
     `;
   }
 
-  function formatMarkdownText(raw) {
-    return escapeHtml(raw || "")
-      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/\n/g, "<br/>");
-  }
-
   function renderAIGradeHTML(aiRes, maxScore) {
     const modelLabel = aiRes.model || "Gemini";
     const scoreBadge = typeof aiRes.score === "number"
       ? `<span style="color:var(--purple);font-size:1.1rem;">${aiRes.score.toFixed(2)} / ${maxScore.toFixed(2)} điểm</span>`
       : `<span style="color:var(--purple);font-size:0.95rem;">Thang ${maxScore.toFixed(2)} điểm</span>`;
 
+    const formattedHtml = window.AIGrader && typeof window.AIGrader.formatFeedbackHtml === "function"
+      ? window.AIGrader.formatFeedbackHtml(aiRes.rawText)
+      : escapeHtml(aiRes.rawText || "").replace(/\n/g, "<br/>");
+
     return `
-      <div class="ai-feedback-box" style="white-space:normal;">
+      <div class="ai-feedback-box">
         <div class="grade-score-line">
           <span>✨ Nhận xét &amp; Chấm điểm từ AI (${escapeHtml(modelLabel)}):</span>
           ${scoreBadge}
         </div>
-        <div style="line-height:1.65;">${formatMarkdownText(aiRes.rawText)}</div>
+        <div class="ai-feedback-content">${formattedHtml}</div>
       </div>
     `;
   }
