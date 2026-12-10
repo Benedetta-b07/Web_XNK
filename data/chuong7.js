@@ -4,58 +4,80 @@ window.XNK_DATA.chuong7 = {
   title: "Chương 7: Phương thức Thanh toán Quốc tế Không có Tập quán Quốc tế điều chỉnh",
   summary: {
     overview: `
-      <h3>1. Tổng quan nhóm phương thức không có tập quán quốc tế</h3>
-      <ul>
-        <li>Không chịu sự điều chỉnh của các bộ quy tắc quốc tế phổ biến do ICC ban hành (như UCP 600 hay URC 522).</li>
-        <li>Cơ sở pháp lý tối cao điều chỉnh là <strong>Hợp đồng ngoại thương</strong> ký kết giữa hai bên và <strong>Luật quốc gia</strong> được dẫn chiếu.</li>
-        <li>Gồm 4 phương thức chính: <strong>Chuyển tiền (Remittance)</strong>, <strong>Ghi sổ (Open Account)</strong>, <strong>Nhận hàng trả tiền (COD)</strong> và <strong>Thư ủy thác mua (A/P)</strong>.</li>
-      </ul>
+      <p><em>Lưu ý chung:</em> Nhóm phương thức thanh toán Chương 7 không chịu sự điều chỉnh của các bộ tập quán quốc tế phổ biến của ICC (như UCP 600 hay URC 522); cơ sở pháp lý tối cao là <strong>Hợp đồng ngoại thương</strong> và <strong>Luật quốc gia</strong> được dẫn chiếu.</p>
 
-      <h3>2. Phương thức Chuyển tiền (Remittance)</h3>
+      <h3>1. Phương thức Chuyển tiền (Remittance — T/T, M/T)</h3>
       <ul>
-        <li><strong>Khái niệm:</strong> Khách hàng (người mua - Remitter) yêu cầu ngân hàng phục vụ mình trích chuyển một số tiền nhất định cho người hưởng lợi (người bán - Beneficiary) tại một địa điểm xác định.</li>
+        <li><strong>Khái niệm:</strong> Khách hàng (người mua — Remitter) yêu cầu ngân hàng phục vụ mình trích chuyển một số tiền nhất định cho người hưởng lợi (người bán — Beneficiary) tại một địa điểm xác định.</li>
         <li><strong>Các bên tham gia:</strong> Người chuyển tiền (Remitter), Người hưởng lợi (Beneficiary), Ngân hàng chuyển tiền (Remitting Bank), Ngân hàng trả tiền (Paying Bank).</li>
-        <li><strong>2 Hình thức:</strong> Chuyển tiền bằng thư (<strong>M/T</strong> - Mail Transfer, chậm, ít dùng) và Chuyển tiền bằng điện (<strong>T/T</strong> - Telegraphic Transfer qua SWIFT, nhanh, phổ biến nhất hiện nay).</li>
-        <li><strong>2 Thời điểm &amp; Cấu trúc hỗn hợp:</strong>
+        <li><strong>2 Hình thức:</strong> Chuyển tiền bằng thư (<strong>M/T</strong> — Mail Transfer, chậm, ít dùng) và Chuyển tiền bằng điện (<strong>T/T</strong> — Telegraphic Transfer qua SWIFT, nhanh, phổ biến nhất hiện nay).</li>
+        <li><strong>2 Trường hợp thanh toán &amp; Cấu trúc hỗn hợp:</strong>
           <ul>
-            <li><em>Chuyển tiền trả trước (T/T in advance):</em> Rủi ro cao cho người mua (mất tiền cọc, hàng trễ/kém chất lượng).</li>
-            <li><em>Chuyển tiền trả sau (T/T deferred):</em> Rủi ro cao cho người bán (giao hàng xong người mua bùng nợ).</li>
+            <li><strong>T/T trả trước (Advance Payment):</strong> Người mua trả tiền trước khi giao hàng → <em>rủi ro cao cho người mua</em> (người bán không giao hàng, giao trễ hoặc giao hàng kém chất lượng).</li>
+            <li><strong>T/T trả sau (T/T after shipment):</strong> Người bán giao hàng trước, người mua nhận hàng/chứng từ rồi mới chuyển tiền → <em>rủi ro cao cho người bán</em> (người mua chậm trả hoặc không thanh toán).</li>
             <li><em>T/T hỗn hợp (ví dụ 30/70):</em> Đặt cọc 30% trước khi giao hàng, 70% còn lại trả sau khi nhận bản copy B/L — giúp cân bằng rủi ro hai bên.</li>
           </ul>
         </li>
       </ul>
 
-      <h3>3. Phương thức Ghi sổ (Open Account)</h3>
+      <h3>2. Phương thức Ghi sổ (Open Account)</h3>
       <ul>
-        <li><strong>Khái niệm:</strong> Người bán giao hàng và gửi thẳng bộ chứng từ cho người mua, sau đó mở sổ/tài khoản ghi nợ cho người mua. Người mua thanh toán định kỳ (cuối tháng, cuối quý) bằng chuyển tiền.</li>
-        <li><strong>Đặc điểm:</strong> Bản chất là mua bán chịu (tín dụng trơn), <strong>không có sự đảm bảo của ngân hàng</strong>. Chi phí rất thấp nhưng <strong>rủi ro cực đại cho người bán</strong>. Thường chỉ áp dụng giữa công ty mẹ - con hoặc đối tác cực kỳ tin cậy lâu năm.</li>
-        <li><strong>Biện pháp phòng vệ (Bao thanh toán - Factoring):</strong> Bán khoản phải thu cho đơn vị bao thanh toán để thu hồi vốn sớm: <code>P = F × (1 - r - f)</code> (F: giá trị hóa đơn, r: lãi ứng trước, f: phí dịch vụ).</li>
+        <li><strong>Khái niệm:</strong> Người bán giao hàng và gửi thẳng bộ chứng từ cho người mua, sau đó mở tài khoản ghi nợ cho người mua; đến định kỳ (cuối tháng, cuối quý) người mua thanh toán một lần bằng chuyển tiền.</li>
+        <li><strong>Đặc điểm &amp; Rủi ro:</strong> Bản chất là mua bán chịu (tín dụng trơn), <strong>không có sự cam kết thanh toán của ngân hàng</strong>. Chi phí rất thấp nhưng <strong>rủi ro 100% thuộc về người bán</strong>; chỉ nên áp dụng giữa công ty mẹ – con, chi nhánh hoặc đối tác tin cậy lâu năm.</li>
       </ul>
 
-      <h3>4. Phương thức Nhận hàng trả tiền (COD) &amp; Thư ủy thác mua (A/P)</h3>
+      <h3>3. Phương thức Giao chứng từ nhận tiền (CAD — Cash Against Documents)</h3>
       <ul>
-        <li><strong>COD (Cash On Delivery):</strong> Người bán giao hàng cho bên vận chuyển/bưu điện; bên này chỉ giao hàng cho người mua khi thu đủ tiền hàng rồi chuyển lại cho người bán. An toàn thu nợ cho người bán nhưng bị giới hạn quy mô (chủ yếu dùng trong TMĐT, thương mại biên giới).</li>
-        <li><strong>Thư ủy thác mua (Authority to Purchase - A/P):</strong> Ngân hàng bên nhập khẩu phát hành thư ủy thác cho ngân hàng đại lý nước xuất khẩu mua lại hối phiếu do nhà XK ký phát đòi tiền nhà NK. Cam kết dựa trên tiền <strong>ký quỹ của người mua (thường 100%)</strong> chứ không phải uy tín ngân hàng; phí chiết khấu do người mua chịu. Hiện nay phần lớn đã được thay thế bởi L/C.</li>
+        <li><strong>Khái niệm &amp; Cơ chế:</strong> Nhà nhập khẩu yêu cầu ngân hàng mở một <strong>tài khoản tín thác (Trust Account)</strong> hoặc <strong>ký quỹ 100% trị giá hợp đồng</strong> để thanh toán cho nhà xuất khẩu. Khi nhà xuất khẩu giao hàng xong và xuất trình bộ chứng từ phù hợp cho ngân hàng, ngân hàng sẽ giải ngân ngay lập tức.</li>
+        <li><strong>Đặc điểm &amp; Rủi ro:</strong> Bảo vệ rất tốt cho người bán (chắc chắn nhận được tiền khi giao chứng từ hợp lệ), chi phí thấp hơn L/C; nhưng người mua bị <strong>đọng vốn ký quỹ</strong> và không thể kiểm tra hàng hóa thực tế trước khi ngân hàng trả tiền.</li>
+        <li><strong>Phân biệt nhanh CAD và COD (Cash On Delivery):</strong>
+          <ul>
+            <li><strong>CAD (Cash Against Documents):</strong> Thanh toán dựa trên <em>bộ chứng từ</em> thông qua <strong>Ngân hàng</strong> (phổ biến trong xuất nhập khẩu hàng hóa quy mô lớn).</li>
+            <li><strong>COD (Cash On Delivery):</strong> Thanh toán khi nhận <em>hàng thực tế</em> thông qua <strong>bên vận chuyển / bưu điện</strong> (phổ biến trong thương mại điện tử, thương mại biên giới quy mô nhỏ).</li>
+          </ul>
+        </li>
       </ul>
 
+      <h3>4. Phương thức Hàng đổi hàng (Barter / Countertrade)</h3>
+      <ul>
+        <li><strong>Khái niệm:</strong> Phương thức giao dịch trong đó hoạt động xuất khẩu gắn liền với nhập khẩu; hàng hóa (hoặc dịch vụ) được trao đổi trực tiếp lấy hàng hóa khác có giá trị tương đương, hạn chế hoặc không sử dụng tiền tệ làm trung gian thanh toán.</li>
+        <li><strong>Các hình thức phổ biến:</strong> Đổi hàng trực tiếp (<em>Barter</em>), Mua đối lưu (<em>Counter-purchase</em>), Mua lại sản phẩm (<em>Buy-back</em>).</li>
+        <li><strong>Ưu &amp; Nhược điểm:</strong> Giúp vượt qua tình trạng thiếu ngoại tệ mạnh hoặc rào cản tỷ giá; tuy nhiên khó định giá tương đương, tốn thời gian tìm đối tác có nhu cầu trùng khớp hai chiều và tiềm ẩn rủi ro chênh lệch chất lượng/thời gian giao hàng.</li>
+      </ul>
+
+      <h3>5. Các nghiệp vụ bổ sung theo đề cương (Thư ủy thác mua A/P &amp; Bao thanh toán Factoring)</h3>
+      <ul>
+        <li><strong>Thư ủy thác mua (Authority to Purchase — A/P):</strong> Ngân hàng bên nhập khẩu ủy thác cho ngân hàng đại lý nước xuất khẩu mua lại hối phiếu do nhà xuất khẩu ký phát đòi tiền nhà nhập khẩu. Cam kết dựa trên tiền <strong>ký quỹ của người mua (thường 100%)</strong> chứ không phải uy tín ngân hàng; phí chiết khấu do người mua chịu. Hiện nay phần lớn đã được thay thế bởi L/C.</li>
+        <li><strong>Bao thanh toán (Factoring):</strong>
+          <ul>
+            <li><em>Khái niệm:</em> Hình thức cấp tín dụng ngắn hạn của ngân hàng/công ty tài chính (Đơn vị bao thanh toán — <em>Factor</em>) cho bên xuất khẩu thông qua việc mua lại các khoản phải thu chưa đến hạn phát sinh từ hợp đồng mua bán hàng hóa (thường áp dụng kèm phương thức Ghi sổ hoặc trả chậm). Công thức thu thuần: <code>P = F × (1 - r - f)</code>.</li>
+            <li><em>Lợi ích &amp; Phân loại:</em> Giúp nhà xuất khẩu thu hồi vốn ngay (thường ứng trước <strong>70%–85%</strong> giá trị hóa đơn), chuyển giao quản lý công nợ và rủi ro tín dụng nếu là <strong>Bao thanh toán miễn truy đòi (Non-recourse Factoring)</strong>; ngược lại, với <strong>Bao thanh toán có truy đòi (Recourse Factoring)</strong>, người bán vẫn chịu rủi ro hoàn trả nếu người mua mất khả năng thanh toán.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>Bảng so sánh tổng hợp các phương thức Chương 7</h3>
       <table class="summary-table">
         <thead>
           <tr><th>Phương thức</th><th>Chi phí</th><th>Rủi ro người bán</th><th>Rủi ro người mua</th><th>Mức độ phổ biến</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Chuyển tiền T/T</strong></td><td>Thấp</td><td>Trung bình - Cao (trả sau)</td><td>Cao (trả trước)</td><td>Rất cao (toàn cầu)</td></tr>
-          <tr><td><strong>Ghi sổ (Open Account)</strong></td><td>Rất thấp</td><td>Cực kỳ cao</td><td>Gần như không có</td><td>Trung bình (Mẹ - con)</td></tr>
-          <tr><td><strong>COD</strong></td><td>Trung bình</td><td>Thấp</td><td>Trung bình</td><td>Cao (TMĐT, biên giới)</td></tr>
+          <tr><td><strong>Chuyển tiền T/T</strong></td><td>Thấp</td><td>Trung bình – Cao (trả sau)</td><td>Cao (trả trước)</td><td>Rất cao (toàn cầu)</td></tr>
+          <tr><td><strong>Ghi sổ (Open Account)</strong></td><td>Rất thấp</td><td>Cực kỳ cao (100%)</td><td>Gần như không có</td><td>Trung bình (Mẹ – con)</td></tr>
+          <tr><td><strong>CAD (Giao chứng từ nhận tiền)</strong></td><td>Trung bình</td><td>Rất thấp</td><td>Trung bình – Cao (đọng vốn)</td><td>Khá phổ biến (XNK)</td></tr>
+          <tr><td><strong>COD (Nhận hàng trả tiền)</strong></td><td>Trung bình</td><td>Thấp</td><td>Trung bình</td><td>Cao (TMĐT, biên giới)</td></tr>
+          <tr><td><strong>Hàng đổi hàng (Barter)</strong></td><td>Cao (định giá, giao dịch)</td><td>Trung bình – Cao</td><td>Trung bình – Cao</td><td>Thấp (thiếu ngoại tệ)</td></tr>
           <tr><td><strong>Thư ủy thác mua (A/P)</strong></td><td>Cao</td><td>Thấp</td><td>Trung bình</td><td>Rất thấp (Lịch sử)</td></tr>
+          <tr><td><strong>Bao thanh toán (Factoring)</strong></td><td>Cao (phí + lãi ứng trước)</td><td>Rất thấp (nếu miễn truy đòi)</td><td>Thấp</td><td>Ngày càng phổ biến</td></tr>
         </tbody>
       </table>
     `,
     keyNotes: [
-      "Cơ sở pháp lý tối cao của nhóm phương thức Chương 7 (T/T, Ghi sổ, COD, A/P) là HỢP ĐỒNG NGOẠI THƯƠNG và LUẬT QUỐC GIA (không có bộ tập quán ICC như UCP/URC).",
-      "Trong phương thức Chuyển tiền (T/T), ngân hàng chỉ là trung gian kỹ thuật thực hiện lệnh chuyển tiền, KHÔNG kiểm tra chứng từ hàng hóa và KHÔNG cam kết thanh toán thay người mua.",
-      "T/T hỗn hợp (như 30% trả trước, 70% sau khi gửi bản scan B/L) là giải pháp thực tế phổ biến nhất để cân bằng rủi ro giữa người mua và người bán.",
-      "Ghi sổ (Open Account) có rủi ro lớn nhất đối với người bán (mất quyền kiểm soát cả hàng hóa và chứng từ); phòng vệ bằng Bao thanh toán (Factoring) hoặc Bảo hiểm tín dụng xuất khẩu.",
-      "Trong Thư ủy thác mua (A/P), cam kết mua hối phiếu dựa trên tiền ký quỹ của người nhập khẩu (thường 100%) chứ không phải uy tín tín dụng của ngân hàng như L/C."
+      "Cơ sở pháp lý tối cao của nhóm phương thức Chương 7 là HỢP ĐỒNG NGOẠI THƯƠNG và LUẬT QUỐC GIA (không có bộ tập quán ICC như UCP/URC).",
+      "Trong phương thức Chuyển tiền (T/T), ngân hàng chỉ là trung gian kỹ thuật, KHÔNG kiểm tra chứng từ hàng hóa và KHÔNG cam kết thanh toán thay người mua.",
+      "Phân biệt nhanh CAD và COD: CAD trả tiền đổi BỘ CHỨNG TỪ qua NGÂN HÀNG (tài khoản tín thác/ký quỹ 100%, dùng cho XNK lớn); COD trả tiền khi nhận HÀNG THỰC TẾ qua đơn vị vận chuyển/bưu điện (TMĐT, biên giới).",
+      "Ghi sổ (Open Account) đặt 100% rủi ro lên người bán; phòng vệ bằng Bao thanh toán (Factoring — ứng trước 70%–85%, đặc biệt loại Miễn truy đòi Non-recourse).",
+      "Hàng đổi hàng (Barter/Countertrade) giúp vượt qua thiếu hụt ngoại tệ mạnh nhưng khó định giá tương đương; còn Thư ủy thác mua (A/P) dựa trên tiền ký quỹ của người mua và nay phần lớn bị L/C thay thế."
     ]
   },
   mcqs: [
